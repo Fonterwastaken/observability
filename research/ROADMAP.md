@@ -14,7 +14,7 @@
 | R8 | Partial | directed extended partition cost, symmetrized metric; true cross-device geometry unproved |
 | R9 | Partial | sequential composition; concurrency, resources, dynamic coupling open |
 | R10 | Partial | synthetic API compiler checks; no physical control or production security implementation |
-| R11 | Blocked | Lean source exists; local Lean unavailable, GitHub CI checkout failed before Lean execution (run 49980709435, job 154060852060, couldn't find remote ref); no compiled theorem claim |
+| R11 | Partial | Exact source snapshot of original core compiled on Lean 4.19.0, job 154063802569, run 49981623157; three audited core theorems have no axioms. Exact-commit checkout remains blocked. Expanded finite strategy theorem initially failed compilation and was corrected; latest diagnostic run 49982141645 not yet verified at this edit. |
 | R12 | Partial | synthetic exact reference tests executed; independent benchmark and realistic datasets open |
 | R13 | Not started | physical hardware tests with authorized control and known safety envelope |
 | R14 | Partial | targeted prior art; no comprehensive novelty clearance |
