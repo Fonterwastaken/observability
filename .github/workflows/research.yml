@@ -55,6 +55,7 @@ jobs:
       - run: node tests/semantic_symmetry.mjs
       - run: node tests/calibration_rank.mjs
       - run: node tests/fleet_grounding.mjs
+      - run: node tests/fleet_design.mjs
       - name: Install pinned Lean
         run: |
           curl -fsSL https://raw.githubusercontent.com/leanprover/elan/master/elan-init.sh -o /tmp/elan-init.sh
