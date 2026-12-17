@@ -76,3 +76,37 @@ Until then use "research program / candidate finite-model results", not "new fun
 | R25 | Pulse API compiler with independent contract/actuator verification. | Open P1 |
 
 Publication gates remain 0/6 fully closed. Exact CI now works through an alternative path for a particular commit; it does not mean the main theorem is fully formalized. No physical tests, independent review, or originality sign-off. The current result also gives a valuable negative finding: bounded pairwise access on path/complete graphs requires linear rather than logarithmic measurement cost in device size; no generic order-of-magnitude cost reduction is established.
+
+## R20C–R25 iteration outcome (2026-12-17)
+- R17B: Canonical exact-commit REST validation now replaces redundant failing ordinary checkout and embedded snapshots. Ordinary git checkout was not repaired; the replacement retrieves the requested commit/tree and verifies Git blob digests before running tests. Workflow run 49989100171, job 154088149788, commit 1b4677d4b70564794088ccd6a377b269882a2c1ac0d0c830b3f9e767b78d7529 completed green. All three Lean files compiled with pinned 4.19.0; 32 theorem declarations (13+4+15). Selected axiom audits show only standard Lean axioms, no sorryAx. The exact-commit gate for the current *formalized subset* is satisfied; no claim that every handwritten theorem has been formalized.
+- R18B: Targeted scope review of bounded-noise set-membership diagnosis, connected partitioning and bounded-pool tests; no full novelty clearance.
+- R20C: Exact optimum in equal-packing, perfect (k+1)-block packing, and dense binary-prior regimes. General Z versus Z+1 remains unresolved. Forest packing linear-time proof and oracle checks; general graphs and bounded-treewidth algorithms remain open.
+- R21A: Relative group displacement, walk propagation and anchor uniqueness compiled; scaled-integer edge/path error, support separation and majority lemmas compiled. Full connected-packing optimization, complete group decision-tree proof, and real-valued theorem remain to formalize. The current Lean file does not prove real-valued end-to-end support recovery or implementation correctness.
+- R21B/R24: Offline BigInt reference decoder via exact difference constraints, independent enumeration tests and documentation. Resource-capped exponential search, not production-scale software. No license selected.
+- R22A: Self-reviewed real bounded-error support theorem with explicit gap, weighted diameter and anchor-radius margins; counterexamples at margin equality and under misspecified sparsity. No unknown-channel semantics or actuation claims.
+- R22B: Read 2,205 public hydraulic rig label rows from a mirror and computed reference sparsity distribution. Only 587 have <=1 change relative to healthy baseline, 360 have 4; adjacent labels are highly correlated. This is a label-prior audit, not a sensor inference experiment or a new hardware test. Official archive byte identity not checked.
+- R22C: Draft preregistered three-family physical experiment protocol created; not executed.
+- R23: Reviewer packet prepared, no submission, external review, or originality sign-off.
+- R25: Read-only model-relative description; no actuator commands, capability discovery from arbitrary raw signals, production API, or safety certification.
+
+### Newly executed checks
+- tests/graph_transfer.mjs: strengthened exact regimes checked in 4,656 existing configurations; 3,952 equal-packing, 510 perfect-packing and 4,262 dense-binary cases (overlap).
+- tests/forest_packing.mjs: 12,110 exhaustive-oracle comparisons across 2,200 generated forests.
+- tests/noisy_support.mjs: 1,200 finite-alphabet noisy trials, 450 additional-anchor requests, 157 all-zero trials, 300 independent full-oracle checks, two margin-equality counterexamples.
+- tests/reference_decoder.mjs: 384 exact-interval decoder calls compared with independent integer enumeration; 144 requests, 224 identifications, 16 inconsistencies; two invalid-margin rejections and two difference-constraint sanity checks.
+All passed. These checks are synthetic, overlap and may include repeats; they do not count as independent physical deployments.
+
+### Next critical path
+| Iteration | Deliverable | Status |
+|---|---|---|
+| R26 | Full-text novelty review of exact adaptive packing and bounded-error one-extra-anchor; compare the actual theorem statements and proofs to nearest prior art. | P0 open |
+| R27 | Close general Z vs Z+1 characterization or obtain a sharp computational complexity result; investigate bounded-treewidth algorithms and weighted/noisy block selection. | P0 open |
+| R28 | End-to-end Lean formalization (graph packing, decision trees, real-valued gap theorem, decoder refinement); exact-commit CI and axiom audit. | P0 partial |
+| R29 | Derive model-coverage guarantees or calibrated uncertainty under reference drift and unknown channel semantics; robust fallback and nonidentifiability results. | P0 open |
+| R30 | Independent held-out empirical comparisons on raw sensor data; establish actual relative channel semantics and cost, not synthetic differences computed from two expensive measurements. | P0 open |
+| R31 | Execute physical protocol with qualified reviewers on three fixture families; report all failures, abstention and actual time/cost. | P0 open |
+| R32 | Independent mathematical peer review, full manuscript revision, authorship and license decision, versioned artifacts, publication wording supported by evidence. | P0 open |
+| R33 | Scalable reference package and provenance schema; validate against independent implementation. | P1 partial |
+| R34 | Separately verified capability contracts, authorization and actuator interface for Pulse, industry-neutral. | P1 open |
+
+Publication gates remain 0/6 fully closed. We have green exact-source CI for a substantial formalized subset, candidate mathematical proofs and a reference decoder, but neither a novelty sign-off nor real-device validation. Do not equate public repository commits with final publication or physical safety.
