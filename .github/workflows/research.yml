@@ -50,6 +50,7 @@ jobs:
       - run: node tests/noisy_support.mjs
       - run: node tests/reference_decoder.mjs
       - run: node tests/semantic_grounding.mjs
+      - run: node tests/star_exhaustive.mjs
       - run: node tests/semantic_reference.mjs
       - run: node tests/semantic_symmetry.mjs
       - run: node tests/calibration_rank.mjs
