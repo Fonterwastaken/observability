@@ -29,6 +29,9 @@ Research program for automatic, evidence-backed discovery and transfer of physic
 - [R29D — calibrated coverage wrapper](research/R29D-coverage.md)
 - [Lean semantic cost lemmas](lean/Semantics.lean)
 - [Semantic reference planner](src/semantic-grounding.mjs)
+- **[R38–R40 — sparse fleet grounding with unknown absolute reference](research/R38-R40-fleet-grounding.md)**
+- [R39B — general fixed anchor design](research/R39B-general-fleet-design.md)
+- [Finite-group reference engine](src/fleet-grounding.mjs) · [fixed-design optimizer](src/fleet-design.mjs) · [Lean lemmas](lean/Fleet.lean)
 - [Prior art and novelty ledger](research/PRIOR_ART.md)
 - [Roadmap and publication gates](research/ROADMAP.md)
 - [Lean core](lean/PCT.lean): mixed-belief equivalence and core compiled in an exact-source snapshot ([run 49982141645](https://github.com/Fonterwastaken/observability/actions/runs/49982141645)); canonical exact REST validation succeeds; see the verified run below.
@@ -52,6 +55,8 @@ node tests/star_exhaustive.mjs
 node tests/semantic_reference.mjs
 node tests/semantic_symmetry.mjs
 node tests/calibration_rank.mjs
+node tests/fleet_grounding.mjs
+node tests/fleet_design.mjs
 ```
 All listed check functions executed without assertion failures in the original research environment. Canonical exact-commit REST validation retrieves and verifies the requested commit's Git blobs and executes all tests and six Lean files. [Green run 50099373090](https://github.com/Fonterwastaken/observability/actions/runs/50099373090/job/154466600033) validated commit 858d671. The binary-star integer-cost lower bound is checked end to end; upper cost algebra also compiles. Full multivalued upper policy, real costs and executable refinement remain open. Redundant ordinary checkout jobs were removed after repeated remote-SHA failures, not repaired. See roadmap for the remaining proof/novelty/hardware obligations.
 
