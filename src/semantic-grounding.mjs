@@ -85,3 +85,16 @@ export function planGrounding(input,b,answers=[]){
     labels:input.blocks.map(r=>({block:r.id,label:known.get(r.id)})),
     warning:"Not a verified actuator binding, controller, or safety certificate."};
 }
+
+// Standard split-conformal budget. Missing ground-truth candidates use
+// Infinity; an infinite threshold must abstain. alpha = numerator/denominator.
+export function calibratedBudget(scores,numerator,denominator){
+  positive(numerator,"alpha numerator");positive(denominator,"alpha denominator");
+  if(numerator>=denominator)throw new Error("risk must be strictly between zero and one");
+  if(!Array.isArray(scores))throw new Error("calibration scores required");
+  const values=scores.map(s=>s===Infinity?s:natural(s,"calibration score")).sort((a,b)=>a===b?0:a<b?-1:1);
+  const N=BigInt(values.length),d=BigInt(denominator),p=BigInt(numerator);
+  const rank=((N+1n)*(d-p)+d-1n)/d;
+  const K=rank>N?Infinity:values[Number(rank)-1];
+  return K===Infinity?{status:"abstain",reason:"infinite-calibration-threshold"}:{status:"finite",K,rank:Number(rank)};
+}
