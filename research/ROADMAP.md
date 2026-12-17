@@ -110,3 +110,31 @@ All passed. These checks are synthetic, overlap and may include repeats; they do
 | R34 | Separately verified capability contracts, authorization and actuator interface for Pulse, industry-neutral. | P1 open |
 
 Publication gates remain 0/6 fully closed. We have green exact-source CI for a substantial formalized subset, candidate mathematical proofs and a reference decoder, but neither a novelty sign-off nor real-device validation. Do not equate public repository commits with final publication or physical safety.
+
+## R29 iteration outcome (2026-12-17)
+- R29/R29B: self-reviewed proof of exact semantic projection under a product-plus-budget prior, a separation bound, and exact weighted robust minimax local grounding for any feasible label relation containing a star. For descending costs, S=sum c_i, D=max_i(c_i-sum_{j>i}c_j), optimum (b+1)S+bD vs (2b+1)S fixed. This is the main candidate theorem. It does NOT solve arbitrary raw semantic discovery or guarantee any physical control. 
+- R29C: exact group-stabilizer grounding criterion and sparse permutation lower bound, including impossibility of sublinear full wiring calibration under arbitrary transpositions. Classical group-base/indistinguishability ideas; no novelty claim.
+- R29D: standard conformal coverage wrapper, with missing true model scored infinity and abstention on infinite budget. Requires exchangeable, independently grounded devices and frozen candidate construction. No empirical calibration or physical validation.
+- R28 partial: 18 new compiled Lean theorem declarations, 50 total in four files. Lean checks the semantic projection, majority, repeated-answer soundness, two-world pivot obstruction, ordering exchange, sorted premium inequality, sequential upper cost and arithmetic lower bound from the pivot inequalities. The full adversarial decision-tree construction and executable refinement are not yet formalized; the manuscript gives the written proof.
+- Exact-commit canonical CI run 50069735686, job 154361795545, verified commit 762e345aa52c46ae4dfb240f90b74ac76fd642b38af612cd8097dfd934d65501: all tests and four Lean files passed; selected axiom audits have only standard Lean axioms, no sorryAx. Later documentation commits require their own CI check.
+- R33 partial: src/semantic-grounding.mjs implements projection, optimal robust grounding plan and calibration budget; no actual device interface, writes, inferred actuator binding or license.
+- R32 partial: MANUSCRIPT-R29.md is a self-contained research draft, not submitted. Targeted source-page literature comparisons updated; independent originality and correctness review still open.
+
+### New executed tests
+- semantic_grounding.mjs: 533 nonempty, 167 empty budgeted instances; 533 weighted noiseless, 1,560 unit-cost robust and 1,749 weighted robust minimax comparisons (overlap/b=0 included), 525 weighted robust cases with nonuniform costs, 366 strict improvements over fixed robust costs. Exact residual-error-budget solver used as oracle; correlated non-star counterexample included.
+- semantic_reference.mjs: 2,984 admissible transcripts on 205 configurations; 55 inconsistent and 124 missing-anchor cases; no wrong outputs or bound violations; all 205 reached the predicted worst-case cost for the selected test scenarios.
+- semantic_symmetry.mjs: 260 sparse-permutation, 260 group-stabilizer and 260 error-distance comparisons; 17 impossible sparse cases.
+- calibration_rank.mjs: 42,021 finite multiset/risk combinations including ties and infinity; 242,970 finite-budget leave-one-out evaluations and 72,345 abstentions. Rank inequalities passed. These are mathematical checks, not independent samples of real devices.
+- All new checks passed in tool execution and canonical CI. Counts may overlap. No hardware experiments or new raw-sensor benchmark performed.
+
+### Remaining release-critical tasks (do not create arbitrary new scope)
+| ID | Deliverable | Status |
+|---|---|---|
+| R26 | Full-text novelty review of R29B, earlier connected-packing and bounded-noise results | Open P0 |
+| R27 | General Z vs Z+1 relative-query problem | Open, secondary to R29B manuscript |
+| R28 | Full adaptive decision-tree pivot formalization, sorted-order theorem and code refinement; full prior graph/real proof obligations remain | Partial P0 |
+| R29 | Universal ungrounded semantic discovery is impossible; conditional exact local grounding theorem established in written mathematics. Actual candidate construction, coverage and partial-query/safe control generalization open | Partial |
+| R30/R31 | Independent held-out raw signals and physical groundings, justified prior/error budget, measured cost and failure/abstention, qualified review | Open P0 |
+| R32 | Independent mathematical review, original contribution confirmation, revised manuscript, authorship, license, versioned artifacts | Open P0 |
+| R33/R34 | Scale reference implementation; separate validated controller contracts, permissions and safe actuator binding | Partial/open |
+Publication gates remain 0/6 fully closed. A narrower mathematical manuscript is ready for preliminary review, not final breakthrough announcement. Stop optimizing theorem counts; focus on the precise weighted theorem, full formalization, and credible empirical applicability.
