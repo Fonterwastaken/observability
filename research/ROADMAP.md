@@ -14,7 +14,7 @@
 | R8 | Partial | directed extended partition cost, symmetrized metric; true cross-device geometry unproved |
 | R9 | Partial | sequential composition; concurrency, resources, dynamic coupling open |
 | R10 | Partial | synthetic API compiler checks; no physical control or production security implementation |
-| R11 | Partial | Expanded exact source snapshot compiled on Lean 4.19.0, run 49982141645, job 154065492115. Both directions of plan_iff_mixed_belief_cover are checked; axioms propext, Classical.choice, Quot.sound only. Three core theorems have no axioms. Exact-commit checkout remains blocked/pending; other mathematical results not fully formalized. |
+| R11 | Partial | Expanded exact source snapshot compiled on Lean 4.19.0, run 49982141645, job 154065492115. Both directions of plan_iff_mixed_belief_cover are checked; axioms propext, Classical.choice, Quot.sound only. Three core theorems have no axioms. Exact-commit REST validation subsequently succeeded; ordinary checkout remains blocked. Other mathematical results not fully formalized; see R17–R20 update below. |
 | R12 | Partial | synthetic exact reference tests executed; independent benchmark and realistic datasets open |
 | R13 | Not started | physical hardware tests with authorized control and known safety envelope |
 | R14 | Partial | targeted prior art; no comprehensive novelty clearance |
@@ -48,3 +48,31 @@ Zero assertion failures in executed functions. JS tests were executed in a tool 
 - [ ] Final manuscript and versioned artifacts, publication wording limited to verified scope.
 
 Until then use "research program / candidate finite-model results", not "new fundamental theory proved". Research is industry-neutral. Pulse/TapDesk are possible applications, not scope limitations.
+
+## R17–R20 iteration outcome (2026-12-17)
+- R17: Standard git checkout remains broken. Alternative exact-commit REST validation succeeded on commit 32df78db83ea5704d8c62d6d1221708449766265f631c2c6237e87e13ce2f1b6, run 49985517016, job 154076541907. The runner fetched the commit/tree and blobs, verified each Git blob digest, ran all then-listed tests, and compiled both Lean files on pinned 4.19.0. Snapshot diagnostic also succeeded. This validates the retrieved source tree; no hardware claim. The checkout jobs remain red. Later additions must be verified at their own exact commit.
+- R18: Targeted comparison of prior art expanded to parity group testing, graph-constrained sparse recovery and noisy pairwise synchronization. Reviewed model sections of two close papers and abstracts/source pages of others; systematic full-text review remains open.
+- R19: Restricted static finite-group relative measurement model defined precisely, with graph constraints, singleton anchors, target set, known reference, sparsity prior and prevalidated safe access.
+- R20: Self-reviewed proofs of exact zero-history and fixed-schedule costs, additive-one adaptive bound, exact single-change formula, adversarial cut criterion, weighted extension, missing-anchor feasibility and counterexamples. These are candidates, not verified novelty. Graph packing and full adaptive proof are not yet formalized in Lean.
+- R21 partial: four transfer lemmas compiled in Lean (support-sum bound, majority, unique ambiguous block, scalar cost corollary). Axiom output contains only propext, Quot.sound, and Classical.choice where applicable; no sorryAx. Together with the 13 core declarations this is 17 compiled theorems/lemmas, not 17 original discoveries.
+
+### New executed checks
+- tests/graph_transfer.mjs: 4,306 exhaustive graph/target/budget combinations, 350 random; 4,306 fixed-schedule optima and 4,656 zero-history optima; 1,217 exact single-change comparisons; 350 cut checks; 122 strict adaptive advantages; maximum observed gap above zero certificate 1. Tightened bound executed again before saving.
+- tests/group_transfer.mjs: 360 graph/group configurations, 30,598 vector recovery runs (includes sampled cases and repeats), 10,684 over nonabelian S3, 378 all-identity runs, 1,746 one-anchor resolutions, 360 exact group cut-distance checks.
+- tests/weighted_transfer.mjs: 600 exact weighted decision-tree comparisons including 300 with missing direct channels sampled, 29 infeasible cases, 11 strict adaptive advantages. All assertions passed in the research environment. These are synthetic mathematical property tests, not independent hardware benchmarks.
+
+### Next critical path (revised)
+| Iteration | Actual deliverable | Status |
+|---|---|---|
+| R17B | Keep exact REST validation, repair ordinary git checkout or remove redundant red job only after explaining the infrastructure issue; verify each final commit. | Partial |
+| R18B | Full-text novelty review of exact connected-packing costs and additive-one adaptive bound; query restricted parity decision trees, sparse-reference synchronization, adaptive diagnosis, connected set packing. Document exact matching theorems if found. | Open P0 |
+| R20C | Characterize when adaptive optimum equals Z vs Z+1 for general k; derive efficient packing for graph classes (paths, trees, bounded treewidth) and weighted/partial-anchor extension. | Open P0 |
+| R21A | Formalize relative group equivalence, forest/component counts, exact Z/N and constructive complete A bound in Lean, including reference/sparsity premises; not merely arithmetic lemma. | Partial P0 |
+| R21B | Reproducible algorithm package and held-out comparisons under identical sensing assumptions, including DP optimum, fixed schedules, direct baseline and noise/misspecified priors. | Partial P0 |
+| R22A | Specify candidate physical measurement semantics and determine whether real hardware provides independently validated relative channels and an actual sparse prior. Use authorized low-voltage fixtures; no unreviewed actuation. | Open P0 |
+| R22B | Real-device validation on >=3 families with explicit safety/abstention, failure cases and actual cost measurements. | Open P0 |
+| R23 | Independent mathematical review, corrected manuscript, license and versioned artifacts, appropriate publication claim. | Open P0 |
+| R24 | Open reference library and benchmark dataset. | Open P1 |
+| R25 | Pulse API compiler with independent contract/actuator verification. | Open P1 |
+
+Publication gates remain 0/6 fully closed. Exact CI now works through an alternative path for a particular commit; it does not mean the main theorem is fully formalized. No physical tests, independent review, or originality sign-off. The current result also gives a valuable negative finding: bounded pairwise access on path/complete graphs requires linear rather than logarithmic measurement cost in device size; no generic order-of-magnitude cost reduction is established.
