@@ -2,7 +2,7 @@
 
 Research program for automatic, evidence-backed discovery and transfer of physical device capabilities, including legacy infrastructure. Industry-neutral; Pulse is a potential implementation, not a mathematical assumption.
 
-**Status: research foundations, not a validated breakthrough.** No deployment authorization or safety certification is implied. Real equipment requires authorized interfaces, known safety envelopes, qualified review and appropriate validation.
+**Status: complete narrow mathematical review draft, not a validated breakthrough.** The unit-cost binary case is known (Dhagat–Gács–Winkler, SODA 1992); only the heterogeneous-cost extension remains a priority candidate. No deployment authorization or safety certification is implied. Real equipment requires authorized interfaces, known safety envelopes, qualified review and appropriate validation.
 
 ## Mathematical results
 - [Foundations R1–R10](research/foundations.md)
@@ -20,7 +20,9 @@ Research program for automatic, evidence-backed discovery and transfer of physic
 - [Group and noise Lean lemmas](lean/RelativeNoise.lean)
 - [Offline reference API](research/API_REFERENCE.md)
 - [Reviewer packet (draft)](research/REVIEW_PACKET.md)
-- **[R29 candidate manuscript — exact weighted semantic grounding](research/MANUSCRIPT-R29.md)**
+- **[R29B review paper v0.3 — exact weighted coordinate queries](research/MANUSCRIPT-R29.md)** · [LaTeX source](paper/R29B.tex)
+- [Linked exact weighted lower theorem (Lean)](lean/Minimax.lean)
+- [Decision-tree adversary](lean/DecisionPivot.lean)
 - [R29 — semantic projection and robust grounding](research/R29-semantic-grounding.md)
 - [R29B — exact weighted minimax theorem](research/R29B-weighted-grounding.md)
 - [R29C — symmetry and sparse wiring limits](research/R29C-semantic-symmetry.md)
@@ -46,10 +48,14 @@ node tests/forest_packing.mjs
 node tests/noisy_support.mjs
 node tests/reference_decoder.mjs
 node tests/semantic_grounding.mjs
+node tests/star_exhaustive.mjs
 node tests/semantic_reference.mjs
 node tests/semantic_symmetry.mjs
 node tests/calibration_rank.mjs
 ```
-All listed check functions executed without assertion failures in the original research environment. Canonical exact-commit REST validation retrieves and verifies the requested commit's Git blobs and executes all tests and four Lean files. [Green run 50069735686](https://github.com/Fonterwastaken/observability/actions/runs/50069735686/job/154361795545) validated commit 762e345. The exact weighted theorem has a written proof; Lean formalizes substantial components, not the complete decision-tree adversary. Redundant ordinary checkout jobs were removed after repeated remote-SHA failures, not repaired. See roadmap for the remaining proof/novelty/hardware obligations.
+All listed check functions executed without assertion failures in the original research environment. Canonical exact-commit REST validation retrieves and verifies the requested commit's Git blobs and executes all tests and six Lean files. [Green run 50099373090](https://github.com/Fonterwastaken/observability/actions/runs/50099373090/job/154466600033) validated commit 858d671. The binary-star integer-cost lower bound is checked end to end; upper cost algebra also compiles. Full multivalued upper policy, real costs and executable refinement remain open. Redundant ordinary checkout jobs were removed after repeated remote-SHA failures, not repaired. See roadmap for the remaining proof/novelty/hardware obligations.
 
 The central object is the set of contracts valid for every model still consistent with evidence. Research target: a genuinely new, tight experiment/information complexity result for safe capability discovery and transfer under restricted sensing and actuation. Baselines are not novelty claims. Every iteration must report proofs, counterexamples, executed checks, limitations and remaining gates.
+
+## Build the paper
+With a standard LaTeX installation: `cd paper && pdflatex R29B.tex && pdflatex R29B.tex`. Review draft v0.3 is not submitted; author metadata and license require confirmation.
