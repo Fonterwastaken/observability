@@ -1,0 +1,145 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[margin=27mm]{geometry}
+\usepackage{amsmath,amssymb,amsthm,booktabs,hyperref,microtype,needspace}
+\hypersetup{colorlinks=true,linkcolor=black,urlcolor=blue,citecolor=black,pdftitle={Exact minimax costs for weighted coordinate queries under adversarial errors}}
+\newtheorem{theorem}{Theorem}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{lemma}[theorem]{Lemma}
+\theoremstyle{definition}\newtheorem{definition}[theorem]{Definition}
+\newcommand{\V}{\mathcal V}
+\newcommand{\OPT}{\operatorname{OPT}}
+\title{Exact minimax costs for weighted coordinate queries under a shared adversarial error budget}
+\author{Observability research project\\\small Author metadata pending confirmation}
+\date{17 December 2026 \quad\textbullet\quad Review draft v0.2}
+\begin{document}
+\maketitle
+\begin{abstract}
+We consider the exact recovery of an unknown tuple from a finite feasible relation using repeatable coordinate queries of heterogeneous positive costs. An adversary can corrupt at most $b$ replies over an entire execution. We show that when the feasible relation contains a center with a feasible single-coordinate alternative for every nonconstant coordinate, the exact worst-case adaptive cost is $(b+1)S+bD$, where $S$ is the sum of relevant query costs and $D$ is the maximum of a cost minus the sum of all subsequent costs in nonincreasing order. A sequential policy attains the bound by certifying each coordinate and reducing its remaining error budget. An adversarial pivot argument gives a matching lower bound for arbitrary adaptive policies. The nonadaptive optimum is $(2b+1)S$. We connect the star condition to budget-constrained local interpretation sets and discuss semantic calibration of physical devices. Results are mathematical and model-relative; no claim of priority, independent peer review, or physical validation is made.
+\end{abstract}
+\noindent\textbf{Keywords:} decision trees, priced information, searching with lies, coordinate queries, minimax complexity, semantic grounding.
+
+\section{Introduction and related work}
+Searching with erroneous answers is classically studied in R\'enyi--Ulam games; Pelc's survey~\cite{pelc02} distinguishes error models, query restrictions and interaction protocols. In particular, Pelc~\cite{pelc86} studies recovery of an unknown subset via individual membership questions or their Boolean combinations under prescribed lie patterns. This is a close predecessor of our coordinate-query model, not an unrelated problem. Priced information is also well established: Charikar et al.~\cite{charikar02} analyze the cost of obtaining inputs of a function, and Blanc et al.~\cite{blanc21} investigate query strategies for priced Boolean information. No claim is made here that coordinate queries, bounded lies or weighted identification are new. The closest precedent is Dhagat, G\'acs and Winkler~\cite{dhagat92}, Theorems 2 and 4. Their bit-query result on the full binary cube with $b=\lfloor\rho Q\rfloor$ errors yields exactly the unit-cost bounds $(b+1)r+b$ and $(2b+1)r$ studied below. Their adaptive lower bound also uses a switch of replies on an insufficiently queried bit. These special cases and this basic proof idea are known. The candidate contribution is the heterogeneous-cost extension and the star-relation formulation. Our lower bound considers every completion pivot rather than only the last; our upper bound tracks the residual error budget. No matching weighted formula was found in the inspected sources, but an exhaustive priority audit is outstanding.
+
+One motivation is the calibration of physical systems whose raw channel names and behaviors do not uniquely establish their externally meaningful functions. Causal representation identifiability under transformations is an established problem~\cite{varici24,kug23}. We abstract away the process of acquiring candidate interpretations and focus on the cost of independently grounding their labels. The results do not imply that raw signals can always be interpreted or that a physical actuator can be safely controlled.
+
+\section{Problem definition}
+Let $\V\subseteq\prod_{i=1}^{n}\mathcal L_i$ be a nonempty finite set of possible label tuples, with each alphabet $\mathcal L_i$ finite. The unknown $x\in\V$ stays fixed. A query to coordinate $i$ returns its label at cost $c_i>0$. At most $b\in\mathbb N_0$ reported labels may differ from their correct values throughout the execution. Queries are repeatable, have fixed costs, reveal no other coordinate information and do not change the tuple. The goal is exact recovery for every $x$ and every allowed reply sequence. A deterministic adaptive strategy chooses its next query as a function of its transcript, and eventually outputs a tuple. The cost is the sum of query costs; the minimax cost is the infimum of worst-case costs over correct strategies. All lower bounds also apply to strategies required to succeed for every internal random choice; expected-cost randomization is not studied.
+
+Ignore coordinates constant on $\V$, since their labels are already known. Relabel the remaining $r$ coordinates. For the empty case, both costs below are zero. Otherwise assume the following property.
+\begin{definition}[Star condition]
+There exists $x^0\in\V$ and, for each $i\in\{1,\ldots,r\}$, a tuple $x^{(i)}\in\V$ with $x^{(i)}_i\ne x^0_i$ and $x^{(i)}_j=x^0_j$ for every $j\ne i$.
+\end{definition}
+The condition permits strong correlations and is weaker than a full product relation. It is sufficient for our matching lower bound. It is not asserted to be necessary for equality in the theorem.
+
+\section{Exact minimax complexity}
+\begin{theorem}[Weighted coordinate grounding]\label{thm:main}
+Suppose the star condition holds and all relevant queries are available. Sort $c_1\ge\cdots\ge c_r>0$ and let
+\[
+ S=\sum_{i=1}^r c_i,\qquad D=\max_{1\le i\le r}\left(c_i-\sum_{j>i}c_j\right).
+\]
+Then the exact adaptive and fixed-schedule minimax costs are
+\begin{equation}\label{eq:main}
+ \OPT_{\mathrm{ad}}=(b+1)S+bD,\qquad
+ \OPT_{\mathrm{fixed}}=(2b+1)S.
+\end{equation}
+The adaptive optimum is achieved by querying coordinates in nonincreasing cost order while reducing the remaining error budget after each certified coordinate.
+\end{theorem}
+
+\subsection{Constructive upper bound}
+Take any order of the coordinates, initially with remaining budget $B_1=b$. For each coordinate $i$, repeat its query until a label has appeared $B_i+1$ times. That label must be correct, since at most $B_i$ erroneous answers remain. In at most $2B_i+1$ reports, the true label has appeared $B_i+1$ times. Let $\ell_i$ be the number of reports disagreeing with the certified label. It is now known exactly, and we update $B_{i+1}=B_i-\ell_i$. Thus $B_i=b-\sum_{j<i}\ell_j$, and $\sum_i\ell_i\le b$.
+
+The cost is exactly
+\begin{align*}
+ \sum_i c_i(B_i+1+\ell_i)
+ &= (b+1)S+\sum_i\ell_i\left(c_i-\sum_{j>i}c_j\right)\\
+ &\le (b+1)S+b\max_i\left(c_i-\sum_{j>i}c_j\right).
+\end{align*}
+The maximum is positive for a nonempty sequence because its last term is positive. The upper bound does not require the star condition. It requires a finite total error budget, not an independent error allowance for each coordinate.
+
+\subsection{Matching lower bound for arbitrary adaptive strategies}
+Consider a correct strategy and follow its transcript on the center $x^0$ with truthful replies. Each coordinate $i$ must have been queried at least $b+1$ times before termination: otherwise all answers at $i$ could be explained by at most $b$ corruptions of the alternative $x^{(i)}$, while all other replies already agree. Let $i_1,\ldots,i_r$ be the order in which the coordinates first receive their $(b+1)$st query on this truthful transcript. For the remainder of this argument, index costs by this order, not necessarily descending.
+
+Fix any position $i$. Follow the truthful prefix immediately before coordinate $i$ receives its $(b+1)$st query. Earlier coordinates have already received at least $b+1$ queries; the selected coordinate has received exactly $b$ truthful replies. Now construct an admissible adversary on the same center: on the next $b$ queries to $i$, return the label $x^{(i)}_i$ instead; answer truthfully everywhere else and on all later queries to $i$. Before the first additional truthful reply at $i$, the transcript remains consistent with both the center and its neighbor, since each needs at most $b$ errors. A correct strategy cannot terminate while this ambiguity persists. Thus it must have received at least $2b+1$ queries to $i$ at termination. Every other coordinate must also have been queried at least once. Indeed, if some $j\ne i$ remains entirely unqueried, then $x^{(j)}$ agrees with the center on every queried coordinate, so both explain this transcript with the same at most $b$ errors.
+
+Consequently the worst-case cost is at least
+\begin{align*}
+ (b+1)\sum_{j<i}c_j+(2b+1)c_i+\sum_{j>i}c_j
+ = (b+1)S+b\left(c_i-\sum_{j>i}c_j\right).
+\end{align*}
+This argument applies separately to every pivot $i$ along the truthful completion order. If a strategy fails to terminate on one of the constructed admissible paths, it is not correct. Taking the maximum gives the lower bound for the strategy's own order. When $b=0$, the truthful transcript alone yields the bound $S$.
+
+\subsection{Optimizing the order and fixed schedules}
+For adjacent costs $a<b'$ in a proposed ordering, write $R$ for the sum of costs after this pair. Their two premium terms are $a-b'-R$ and $b'-R$. Swapping them yields $b'-a-R$ and $a-R$, both at most $b'-R$. All other terms are unchanged. Repeated adjacent exchanges eliminate inversions without increasing the maximum. Thus nonincreasing cost order minimizes the premium over all orders. The constructive upper bound and the arbitrary-strategy lower bound coincide in this order.
+
+For fixed schedules, the center and its neighbor at coordinate $i$ have signatures differing only at the queries to $i$. To correct $b$ substitutions the two signatures must have Hamming distance at least $2b+1$: if the distance is at most $2b$, split the differing positions into two sets of size at most $b$ to obtain a common compatible reply vector. Hence at least $2b+1$ queries to every relevant coordinate are necessary. Repetition and majority decoding attain this bound. This completes the proof of Theorem~\ref{thm:main}.
+
+\Needspace{7\baselineskip}
+\subsection{Consequences and limits}
+\begin{corollary} For unit costs the adaptive cost is $(b+1)r+b$ for $r>0$, whereas the fixed cost is $(2b+1)r$, recovering the classical full-binary-cube case of~\cite{dhagat92}. For arbitrary positive costs, the exact savings are $b(S-D)$, and the fractional savings do not exceed $b/(2b+1)$.\end{corollary}
+\begin{proof} For unit costs the largest premium is the final term $1$. For general costs, subtract the two expressions in~\eqref{eq:main}; $0<D\le S$ gives the bound.\end{proof}
+The formula therefore does not imply a tenfold reduction in calibration cost. With costs $(9,5,2)$ and $b=2$, $S=16$, $D=3$, and the adaptive cost is $54$ versus $80$ fixed. These are theoretical cost units, not measured deployment savings.
+
+Without a star, the same sequential algorithm is an upper bound but need not be optimal. For $\V=\{(0,0),(1,1)\}$, a single coordinate identifies both; repeating the cheaper query $2b+1$ times is sufficient and necessary at its cost. For a missing relevant coordinate query under the star condition, exact recovery is impossible even without errors: the center and its neighbor have identical replies to all available queries.
+
+\section{Budget-constrained interpretation sets}
+For each block $i$, let $F_i$ be a nonempty finite set of candidate local interpretations; $w_i:F_i\to\mathbb R_{\ge0}$ is a discrepancy score and $L_i:F_i\to\mathcal L_i$ its task label. The global model class is
+\[
+ H=\{(h_1,\ldots,h_n)\in\prod_i F_i:\ \sum_i w_i(h_i)\le K\}.
+\]
+It induces a feasible label relation by applying $L_i$ coordinatewise. Write $a_i=\min_{h\in F_i}w_i(h)$, $A=\sum_i a_i$, and $B=K-A$.
+\begin{proposition}[Projection and star]\label{prop:projection}
+If $A>K$, $H$ is empty. Otherwise the possible labels on block $i$ are exactly
+\[
+ P_i=\{L_i(h): h\in F_i,\ w_i(h)\le a_i+B\}.
+\]
+The induced label relation has the star condition on all nonconstant coordinates.\end{proposition}
+\begin{proof} The lowest possible outside weight is $\sum_{j\ne i}a_j$ and is attained by choosing a local minimizer at every other block. This proves the projection formula in both directions. A tuple of minimizers is feasible. Replacing just block $i$ by a candidate with a different possible label yields the required neighbor.\end{proof}
+Thus one can find the ambiguous coordinates by scanning the local fibers rather than enumerating the entire product. With $M=\sum_i|F_i|$, this needs $O(M)$ score/label examinations; sorting the $r$ query costs costs $O(r\log r)$ comparisons, and the premium is obtained from a suffix-sum scan. These are arithmetic/comparison counts, not bit-complexity bounds for arbitrary real inputs.
+
+\begin{proposition}[Separation bound]
+Let $d_i$ be the minimum of $w_i(h)+w_i(g)$ over pairs with different labels, or $+\infty$ when none exist. If $|P_i|>1$, then $2a_i\ge d_i-B$. If all $d_i>K$, at most one block is ambiguous.\end{proposition}
+\begin{proof} Choose a local minimizer and a feasible alternative with a different label. Their weight sum is at most $2a_i+B$. Hence the first inequality. When $d_i>K=A+B$, ambiguity forces $2a_i>A$; two such blocks would exceed the total minimum weight $A$.\end{proof}
+This recovers a one-extra-grounding principle when semantic alternatives are sufficiently separated in discrepancy weight. It does not show that arbitrary raw signals satisfy such a separation property.
+
+\section{Information limitations and physical interpretation}
+Suppose two physically distinct worlds induce identical raw transcript laws under every authorized experiment policy, but their requested task meanings differ. Any output law is identical in the two worlds, so a forced choice has worst-case success probability at most $1/2$. Exact semantic grounding without further evidence is impossible. The same argument gives $1/m$ for $m$ distinct mutually exclusive meanings with a common transcript law. These are standard indistinguishability arguments.
+
+As a concrete obstruction, let an unknown permutation map $n$ raw channels to physical functions. A grounding query reveals one channel's true function, and only the channels in $T$ are required. The exact unit-cost noiseless optimum is $\min(|T|,n-1)$: all target channels can be queried directly, or $n-1$ channels determine the last by exclusion. For the lower bound, if a target and another channel remain unqueried, swapping them leaves all acquired information unchanged. This holds even if the only permitted deviations from the reference are permutations moving at most $k$ channels for any $k\ge2$: the identity and every single transposition are feasible, so apply the argument on the identity history. For $k\le1$ only the identity is possible.
+
+For actual physical systems, candidate models, task semantics, channel availability, costs and the global error bound must be independently justified. A nonempty version space need not contain the true model. A standard split-conformal construction~\cite{conformal} can calibrate a discrepancy threshold under exchangeability of independently labeled devices, counting missing true candidates as infinite scores. This yields only a marginal bound on wrong-and-issued semantic outputs under the remaining premises. It is not a conditional risk guarantee for individual devices or a safety certificate. Physical writes require separately verified actuator bindings, operating envelopes and contracts. No hardware experiments are reported here.
+
+\section{Reproducibility and formal verification}
+An exact dynamic-programming oracle enumerates residual error budgets for every feasible tuple. For a state $R=(R_x)_{x\in\V}$, a query $i$ with reported label $y$ reduces $R_x$ by one if $x_i\ne y$, discarding negative budgets. At a mixed state use the minimum over queries of the cost plus the maximum over feasible replies of the child optimum. Constant-label queries can be omitted: their common reply leaves the state unchanged, so any finite correct policy beginning with such a query can instead use its common-reply subtree. Every informative query decreases $\sum_x\max(R_x+1,0)$ on every feasible reply, yielding a finite exact recursion.
+
+\begin{center}
+\begin{tabular}{lr}
+\toprule
+Synthetic verification & Comparisons / runs\\
+\midrule
+Unit-cost minimax comparisons (earlier suite) & 1,560\\
+Weighted minimax comparisons (earlier suite) & 1,749\\
+Admissible reference-policy transcripts & 2,984\\
+Exhaustive binary star-relation minimax checks & 10,341\\
+\bottomrule
+\end{tabular}
+\end{center}
+The last suite enumerates every nonempty binary relation in dimensions one through three, retaining the 139 relations satisfying the star condition on their nonconstant coordinates. It enumerates cost vectors with entries $1,2,3$ and error budgets $0,1,2$. All equality checks passed. The same suite checks the general sequential upper bound on the other 134 relations, with 9,342 strict inequalities. Counts from different suites can overlap. These are deterministic mathematical tests, not independent samples of physical devices.
+
+The repository contains Lean 4 sources for the projection, ordering exchange, sequential upper cost and arithmetic lower bound. A separate binary-star decision-tree development derives the truthful threshold prefix and adversarial continuation from an arbitrary correct tree. These results compiled on Lean 4.19.0 (see repository verification ledger). Full integration of the weighted minimax proof and executable refinement are tracked separately; the handwritten proof above is self-contained. No verified implementation refinement is claimed. Source, exact test oracles and verification records: \url{https://github.com/Fonterwastaken/observability}.
+
+\section{Conclusion}
+The main result is an exact weighted minimax formula for a restricted coordinate-query model with a shared adversarial error budget. The star condition explains when a simple ordered strategy is optimal even for correlated feasible labels. Its physical interpretation is conditional on independently grounded measurements and a justified candidate class. Arbitrary semantic discovery remains impossible without separating evidence. The paper is a complete mathematical review draft, not a claim of confirmed priority or a deployed technology. Independent mathematical review, full formal integration, and empirical validation of physical applicability are outstanding.
+
+\begin{thebibliography}{9}
+\bibitem{dhagat92} A. Dhagat, P. G\'acs, P. Winkler. On playing ``Twenty Questions'' with a liar. \emph{Proceedings of SODA} (1992), 16--22. Theorems 2 and 4. \url{https://www.cs.bu.edu/faculty/gacs/papers/liars.pdf}.
+\bibitem{pelc86} A. Pelc. Lie patterns in search procedures. \emph{Theoretical Computer Science} 47 (1986), 61--69. \href{https://doi.org/10.1016/0304-3975(86)90133-7}{doi:10.1016/0304-3975(86)90133-7}.
+\bibitem{pelc02} A. Pelc. Searching games with errors---fifty years of coping with liars. \emph{Theoretical Computer Science} 270 (2002), 71--109. \href{https://doi.org/10.1016/S0304-3975(01)00303-6}{doi:10.1016/S0304-3975(01)00303-6}.
+\bibitem{charikar02} M. Charikar, R. Fagin, V. Guruswami, J. Kleinberg, P. Raghavan, A. Sahai. Query strategies for priced information. \emph{Journal of Computer and System Sciences} 64 (2002), 785--819. \href{https://doi.org/10.1006/jcss.2002.1828}{doi:10.1006/jcss.2002.1828}.
+\bibitem{blanc21} G. Blanc, J. Lange, L.-Y. Tan. Query strategies for priced information, revisited. \emph{Proceedings of SODA} (2021), 1638--1650. \url{https://epubs.siam.org/doi/book/10.1137/1.9781611976465}.
+\bibitem{varici24} B. Varici et al. General identifiability and achievability for causal representation learning. \emph{AISTATS} (2024). \url{https://proceedings.mlr.press/v238/varici24a.html}.
+\bibitem{kug23} J. von K\"ugelgen et al. Nonparametric identifiability of causal representations from unknown interventions. \emph{NeurIPS} (2023). \url{https://arxiv.org/abs/2306.00542}.
+\bibitem{conformal} A. N. Angelopoulos, R. F. Barber, S. Bates. Theoretical foundations of conformal prediction. \url{https://arxiv.org/abs/2411.11824}.
+\end{thebibliography}
+\end{document}
