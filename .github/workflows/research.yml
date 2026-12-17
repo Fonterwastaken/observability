@@ -1,0 +1,22 @@
+name: research-checks
+on: [push, pull_request]
+permissions:
+  contents: read
+jobs:
+  finite-models:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - run: node tests/check.mjs
+      - run: python3 tests/r1_certificate_check.py
+  lean:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Install pinned Lean
+        run: |
+          curl -fsSL https://raw.githubusercontent.com/leanprover/elan/master/elan-init.sh -o /tmp/elan-init.sh
+          sh /tmp/elan-init.sh -y --default-toolchain leanprover/lean4:v4.19.0
+      - run: |
+          if grep -nE '\b(sorry|admit|axiom)\b' lean/PCT.lean; then exit 1; fi
+          "$HOME/.elan/bin/lean" lean/PCT.lean
