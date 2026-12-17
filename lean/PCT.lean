@@ -111,7 +111,10 @@ theorem pct_filter_length_lt {A : Type} (p : A → Bool) (xs : List A)
     · have hle := pct_filter_length_le p xs
       simp [List.filter_cons, hp] <;> omega
     · have hlt := ih hx
-      cases ha : p a <;> simp [List.filter_cons, ha] <;> omega
+      cases ha : p a
+      · have ht : (xs.filter p).length < xs.length + 1 := by omega
+        simpa [List.filter_cons, ha] using ht
+      · simpa [List.filter_cons, ha] using Nat.succ_lt_succ hlt
 
 def Splits {H E Y : Type} (safe : E → H → Prop) (q : E → H → Y)
     (B : List H) (e : E) : Prop :=
@@ -191,14 +194,17 @@ theorem plan_iff_mixed_belief_cover {H E Y L : Type} [DecidableEq Y]
   classical
   constructor
   · intro d B hs hm
-    by_contra hn
+    apply Classical.byContradiction
+    intro hn
     have ht : Trap (fun h => h ∈ B) safe q label := by
       refine ⟨hm, ?_⟩
       intro e he h g hh hg
-      by_contra hneq
+      apply Classical.byContradiction
+      intro hneq
       exact hn ⟨e, he, h, g, hh, hg, hneq⟩
     have hne : ∃ h, h ∈ B := by
-      by_contra hempty
+      apply Classical.byContradiction
+      intro hempty
       apply hm
       intro h g hh hg
       exact False.elim (hempty ⟨h, hh⟩)
