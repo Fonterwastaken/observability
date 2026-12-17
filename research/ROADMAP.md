@@ -14,7 +14,7 @@
 | R8 | Partial | directed extended partition cost, symmetrized metric; true cross-device geometry unproved |
 | R9 | Partial | sequential composition; concurrency, resources, dynamic coupling open |
 | R10 | Partial | synthetic API compiler checks; no physical control or production security implementation |
-| R11 | Partial | Exact source snapshot of original core compiled on Lean 4.19.0, job 154063802569, run 49981623157; three audited core theorems have no axioms. Exact-commit checkout remains blocked. Expanded finite strategy theorem initially failed compilation and was corrected; latest diagnostic run 49982141645 not yet verified at this edit. |
+| R11 | Partial | Expanded exact source snapshot compiled on Lean 4.19.0, run 49982141645, job 154065492115. Both directions of plan_iff_mixed_belief_cover are checked; axioms propext, Classical.choice, Quot.sound only. Three core theorems have no axioms. Exact-commit checkout remains blocked/pending; other mathematical results not fully formalized. |
 | R12 | Partial | synthetic exact reference tests executed; independent benchmark and realistic datasets open |
 | R13 | Not started | physical hardware tests with authorized control and known safety envelope |
 | R14 | Partial | targeted prior art; no comprehensive novelty clearance |
@@ -31,7 +31,7 @@ These are property checks, not independent reviews and not empirical performance
 Zero assertion failures in executed functions. JS tests were executed in a tool isolate before saving the exact function sources. GitHub CI is a separate, currently unverified layer. Random tests are reproducible but not statistical evidence of real-world generalization.
 
 ## Next critical path (do not skip)
-1. R17 — Repair exact-commit CI checkout; compile Lean pinned toolchain and inspect axiom output. Formalize finite sufficiency and full R2B/C algorithm correctness, not just trace impossibility. A proof with a placeholder or unproved key hypothesis does not count.
+1. R17 — Repair exact-commit CI checkout; compile Lean pinned toolchain and inspect axiom output. Finite mixed-belief necessity and sufficiency compiled in snapshot; formalize R2C algorithm correctness and cost bounds, other main results, and exact-commit build. A proof with a placeholder or unproved key hypothesis does not count.
 2. R18 — Full-text compare R2B/C to conditional safe test selection and contingent diagnosis; full-text compare R6B/R7B to liar games/factored diagnosis. Record theorem-by-theorem differences and prior authors; drop any novelty claim contradicted by literature.
 3. R19 — Define a nontrivial restricted physical model with a sparse interaction graph, explicit sensor/actuator access, safe prior, local uncertainty and coupling. State exact candidate theorem: upper/lower bounds in structural parameters, including an explicit obstruction when sensor access is insufficient. Neither assume arbitrary pooled tests nor infer safe actuation from passive signals.
 4. R20 — Prove or refute the candidate, derive a genuinely new quantitative consequence beyond R2–R9; adversarial counterexamples first. If not new, narrow or pivot.
