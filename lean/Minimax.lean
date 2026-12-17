@@ -47,7 +47,7 @@ theorem splits_supply_pivots {I : Type} (price : I → Nat)
     · subst q
       exact h earlier i xs rfl
     · have hsum : sumCost price (earlier++[i])=sumCost price earlier+price i := by
-        simp [sumCost,List.map_append,List.sum_append]
+        simp [sumCost,List.map_append,sum_append_nat]
       rw [← hsum] at htail
       apply ih (earlier++[i]) (fun l j r heq => h l j r (by
         simpa [List.append_assoc] using heq)) q htail
