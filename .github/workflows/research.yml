@@ -18,6 +18,8 @@ jobs:
       - run: node tests/graph_transfer.mjs
       - run: node tests/group_transfer.mjs
       - run: node tests/weighted_transfer.mjs
+      - run: node tests/forest_packing.mjs
+      - run: node tests/noisy_support.mjs
   lean:
     runs-on: ubuntu-latest
     steps:
@@ -33,6 +35,7 @@ jobs:
           if grep -nE '\b(sorry|admit|axiom)\b' lean/PCT.lean; then exit 1; fi
           "$HOME/.elan/bin/lean" lean/PCT.lean
           "$HOME/.elan/bin/lean" lean/Transfer.lean
+          "$HOME/.elan/bin/lean" lean/RelativeNoise.lean
   lean-snapshot-diagnostic:
     # Independent compiler smoke test when repository checkout is unavailable.
     # This is an exact embedded source snapshot, not a full checkout attestation.
@@ -377,6 +380,8 @@ jobs:
       - run: node tests/graph_transfer.mjs
       - run: node tests/group_transfer.mjs
       - run: node tests/weighted_transfer.mjs
+      - run: node tests/forest_packing.mjs
+      - run: node tests/noisy_support.mjs
       - name: Install pinned Lean
         run: |
           curl -fsSL https://raw.githubusercontent.com/leanprover/elan/master/elan-init.sh -o /tmp/elan-init.sh
@@ -385,3 +390,4 @@ jobs:
           if grep -nE '\b(sorry|admit|axiom)\b' lean/*.lean; then exit 1; fi
           "$HOME/.elan/bin/lean" lean/PCT.lean
           "$HOME/.elan/bin/lean" lean/Transfer.lean
+          "$HOME/.elan/bin/lean" lean/RelativeNoise.lean
