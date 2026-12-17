@@ -60,7 +60,7 @@ jobs:
       - run: |
           if grep -nE '\b(sorry|admit|axiom)\b' lean/*.lean; then exit 1; fi
           set -o pipefail
-          for source in lean/PCT.lean lean/Transfer.lean lean/RelativeNoise.lean lean/Semantics.lean; do
+          for source in lean/PCT.lean lean/Transfer.lean lean/RelativeNoise.lean lean/Semantics.lean lean/DecisionPivot.lean; do
             "$HOME/.elan/bin/lean" "$source" | tee -a /tmp/pct-lean-audit.log
           done
           if grep -q 'sorryAx' /tmp/pct-lean-audit.log; then exit 1; fi
