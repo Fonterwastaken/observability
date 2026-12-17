@@ -85,9 +85,42 @@ export function planFleet(input,answers=[]){
   if(c===U)hU=h;else g=mul[h][inv[c.P[0]]];
  }
  if(g!==null&&hU!==null&&!U.P.includes(mul[inv[g]][hU]))return result("inconsistent",{...base,reason:"anchor-reference-budget"});
- if(answers.length<plan.length)return result("needs_anchor",{...base,anchorCost,request:plan[answers.length].anchor});
- return result("identified",{...base,anchorCost,labels:targets.map(v=>{
+ if(answers.length<plan.length)return result("needs_anchor",{...base,anchorCost,anchorPlan:plan.map(c=>c.anchor),request:plan[answers.length].anchor});
+ return result("identified",{...base,anchorCost,anchorPlan:plan.map(c=>c.anchor),labels:targets.map(v=>{
   const c=C[comp[v]],h=c===U?hU:mul[g][c.P[0]];
   return {vertex:v,frame:mul[h][z[v]]};
  }),warning:"Frame labels only. No verified physical capability or actuator binding."});
+}
+
+// Exact robust anchor schedule. Relative edges are assumed correct;
+// the global corruption budget applies only to these absolute reports.
+export function planFleetRobust(input,b,reports=[]){
+ if(!nat(b)||b>Math.floor((Number.MAX_SAFE_INTEGER-1)/2)||!Array.isArray(reports))throw Error("bad error budget/reports");
+ const first=planFleet(input);
+ if(first.status!=="needs_anchor"){if(reports.length)throw Error("unexpected reports");return first}
+ const canonical=first.anchorPlan,order=[...canonical].sort((a,b)=>b.cost-a.cost);
+ const S=order.reduce((s,a)=>s+BigInt(a.cost),0n);
+ let D=0n,tail=0n;
+ for(const a of [...order].reverse()){const c=BigInt(a.cost);if(c-tail>D)D=c-tail;tail+=c}
+ const worst=(BigInt(b)+1n)*S+BigInt(b)*D;
+ if(worst>BigInt(Number.MAX_SAFE_INTEGER))throw Error("robust cost overflow");
+ const bound=Number(worst),certified=new Map();let remaining=b,pos=0,spent=0;
+ for(const anchor of order){
+  const count=new Map();let n=0;
+  for(;;){
+   if(pos===reports.length)return result("needs_anchor",{anchorCostBound:bound,spent,remainingCorruptionBudget:remaining,request:anchor});
+   const a=reports[pos++];
+   if(a.vertex!==anchor.vertex||!Number.isSafeInteger(a.value))throw Error("unexpected anchor report");
+   n++;spent+=anchor.cost;
+   const votes=(count.get(a.value)??0)+1;count.set(a.value,votes);
+   if(votes===remaining+1){
+    if(a.value<0||a.value>=input.group.mul.length)return result("inconsistent",{reason:"anchor alphabet"});
+    remaining-=n-votes;certified.set(anchor.vertex,a.value);break;
+   }
+   if(n>=2*remaining+1)return result("inconsistent",{reason:"corruption model"});
+  }
+ }
+ if(pos!==reports.length)throw Error("extra reports");
+ const r=planFleet(input,canonical.map(a=>({vertex:a.vertex,value:certified.get(a.vertex)})));
+ return {...r,spent,anchorCostBound:bound,remainingCorruptionBudget:remaining};
 }
