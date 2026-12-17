@@ -40,7 +40,7 @@ theorem displacement_one_iff {G : Type} (g : GroupLaws G) (x y : G) :
   constructor
   · intro h
     have hc := congrArg (fun z => g.mul z x) h
-    unfold displacement at hc
+    change g.mul (g.mul y (g.inv x)) x = g.mul g.one x at hc
     rw [g.assoc, g.inv_mul, g.mul_one, g.one_mul] at hc
     exact hc.symm
   · intro h
