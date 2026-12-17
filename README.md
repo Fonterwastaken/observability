@@ -13,9 +13,16 @@ Research program for automatic, evidence-backed discovery and transfer of physic
 - [R19–R20 — exact relative-measurement transfer bounds](research/R19-R20-relative-transfer.md)
 - [R20B — weighted costs and incomplete anchor access](research/R20B-weighted-transfer.md)
 - [Transfer Lean lemmas](lean/Transfer.lean)
+- [R20C — exact adaptive regimes and forest packing](research/R20C-exact-regimes.md)
+- [R22A — bounded-error relative sensing](research/R22A-bounded-noise.md)
+- [R22B — external hydraulic-label prior audit](research/R22B-hydraulic-prior-audit.md)
+- [R22C — planned physical experiments](research/R22C-experiment-protocol.md)
+- [Group and noise Lean lemmas](lean/RelativeNoise.lean)
+- [Offline reference API](research/API_REFERENCE.md)
+- [Reviewer packet (draft)](research/REVIEW_PACKET.md)
 - [Prior art and novelty ledger](research/PRIOR_ART.md)
 - [Roadmap and publication gates](research/ROADMAP.md)
-- [Lean core](lean/PCT.lean): mixed-belief equivalence and core compiled in an exact-source snapshot ([run 49982141645](https://github.com/Fonterwastaken/observability/actions/runs/49982141645)); ordinary checkout remains blocked; [exact REST validation succeeded for commit 32df78d](https://github.com/Fonterwastaken/observability/actions/runs/49985517016/job/154076541907).
+- [Lean core](lean/PCT.lean): mixed-belief equivalence and core compiled in an exact-source snapshot ([run 49982141645](https://github.com/Fonterwastaken/observability/actions/runs/49982141645)); canonical exact REST validation succeeds; see the verified run below.
 
 ## Reproduce finite checks
 Requires Python 3 and Node.js; no third-party packages.
@@ -28,7 +35,10 @@ node tests/locality.mjs
 node tests/graph_transfer.mjs
 node tests/group_transfer.mjs
 node tests/weighted_transfer.mjs
+node tests/forest_packing.mjs
+node tests/noisy_support.mjs
+node tests/reference_decoder.mjs
 ```
-All listed check functions executed without assertion failures in the original research environment. Standard checkout has failed; the exact-commit REST validation path fetches and verifies each Git blob and executes tests and both Lean files. Separate source snapshot diagnostics are also available. See the ledger for the specific verified commit and remaining mathematical obligations. A successful finite check is not a formal proof or hardware validation.
+All listed check functions executed without assertion failures in the original research environment. Canonical exact-commit REST validation retrieves and verifies the requested commit's Git blobs and executes all tests and three Lean files. [Green run 49989100171](https://github.com/Fonterwastaken/observability/actions/runs/49989100171/job/154088149788) validated commit 1b4677d. Redundant ordinary checkout jobs were removed after repeated remote-SHA failures, not repaired. See roadmap for the remaining proof/novelty/hardware obligations.
 
 The central object is the set of contracts valid for every model still consistent with evidence. Research target: a genuinely new, tight experiment/information complexity result for safe capability discovery and transfer under restricted sensing and actuation. Baselines are not novelty claims. Every iteration must report proofs, counterexamples, executed checks, limitations and remaining gates.
