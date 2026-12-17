@@ -1,0 +1,33 @@
+name: twin-gas-research-benchmark
+on:
+  workflow_dispatch:
+  push:
+    paths:
+      - '.github/workflows/twin-gas-benchmark.yml'
+permissions:
+  contents: read
+jobs:
+  benchmark:
+    runs-on: ubuntu-latest
+    timeout-minutes: 12
+    env:
+      GH_TOKEN: ${{ github.token }}
+    steps:
+      - name: Fetch and verify exact benchmark source
+        run: |
+          python3 - <<'PY'
+          import base64, hashlib, json, os, urllib.request
+          repo,sha=os.environ["GITHUB_REPOSITORY"],os.environ["GITHUB_SHA"]
+          req=urllib.request.Request("https://api.github.com/repos/"+repo+"/contents/benchmarks/twin_gas_mapping.py?ref="+sha,headers={"Authorization":"Bearer "+os.environ["GH_TOKEN"],"User-Agent":"observability-benchmark","Accept":"application/vnd.github+json"})
+          with urllib.request.urlopen(req) as f: r=json.load(f)
+          raw=base64.b64decode(r["content"])
+          assert hashlib.sha1(("blob "+str(len(raw))+"\0").encode()+raw).hexdigest()==r["sha"]
+          open("twin_gas_mapping.py","wb").write(raw)
+          print("Verified benchmark source",sha,r["sha"])
+          PY
+      - name: Download official research dataset
+        run: |
+          curl --fail --location --retry 1 --max-time 180 --max-filesize 300000000 'https://archive.ics.uci.edu/static/public/361/twin%2Bgas%2Bsensor%2Barrays.zip' -o /tmp/twin.zip
+          sha256sum /tmp/twin.zip
+      - name: Execute held-out gas mapping benchmark
+        run: python3 twin_gas_mapping.py /tmp/twin.zip --out results.json
