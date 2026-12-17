@@ -1,0 +1,6 @@
+function assert(x,msg){if(!x)throw Error(msg)}
+
+function J(B,L,T){const memo=new Map();function f(B){if(B.every(h=>L[h]===L[B[0]]))return 0;const key=B.join(",");if(memo.has(key))return memo.get(key);let v=Infinity;for(const t of T){if(!B.every(h=>t.s[h]))continue;const p=new Map();for(const h of B){const q=t.q[h];if(!p.has(q))p.set(q,[]);p.get(q).push(h)}if(p.size>1)v=Math.min(v,t.c+Math.max(...[...p.values()].map(f)))}memo.set(key,v);return v}return f(B)}
+
+function run(){let seed=20261217;const rand=n=>{seed^=seed<<13;seed^=seed>>>17;seed^=seed<<5;return (seed>>>0)%n};let cases=0,impossible=0;for(let i=0;i<300;i++){const n=2+rand(3),m=2+rand(3),A=Array.from({length:n},(_,i)=>i),B=Array.from({length:m},(_,i)=>i),LA=A.map(()=>rand(2)),LB=B.map(()=>rand(2));const tests=A=>Array.from({length:1+rand(6)},()=>({q:A.map(()=>rand(3)),s:A.map(()=>rand(4)!==0),c:1+rand(3)}));const TA=tests(A),TB=tests(B);const G=Array.from({length:n*m},(_,i)=>i),L=G.map(h=>`${LA[Math.floor(h/m)]},${LB[h%m]}`);const T=[...TA.map(t=>({q:G.map(h=>t.q[Math.floor(h/m)]),s:G.map(h=>t.s[Math.floor(h/m)]),c:t.c})),...TB.map(t=>({q:G.map(h=>t.q[h%m]),s:G.map(h=>t.s[h%m]),c:t.c}))];const x=J(A,LA,TA)+J(B,LB,TB),y=J(G,L,T);assert(x===y,"direct sum");cases++;impossible+=x===Infinity}return {cases,impossible}}
+console.log(JSON.stringify(run(), null, 2));
