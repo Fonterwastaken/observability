@@ -1,0 +1,747 @@
+{
+  "summary": {
+    "valid_recordings": 639,
+    "skipped_recordings": 1,
+    "conditions": 200,
+    "pair_gas_folds": 40,
+    "true_mapping_covered": 30,
+    "unique_correct": 0,
+    "unique_wrong": 0,
+    "nearest_unique_correct": 0,
+    "abstained": 40,
+    "partial_certified": 13,
+    "partial_correct": 13,
+    "partial_wrong": 0,
+    "partial_tasks": 320
+  },
+  "folds": [
+    {
+      "partial_certified": 0,
+      "partial_correct": 0,
+      "partial_wrong": 0,
+      "pair": [
+        1,
+        2
+      ],
+      "held_gas": "CO",
+      "train_conditions": 30,
+      "test_conditions": 10,
+      "empirical_threshold": 0.6510128770578723,
+      "true_mapping_covered": true,
+      "feasible_count": 1440,
+      "unique_correct": false,
+      "unique_wrong": false,
+      "nearest_unique_correct": false
+    },
+    {
+      "partial_certified": 0,
+      "partial_correct": 0,
+      "partial_wrong": 0,
+      "pair": [
+        1,
+        2
+      ],
+      "held_gas": "EA",
+      "train_conditions": 30,
+      "test_conditions": 10,
+      "empirical_threshold": 0.5838048743764274,
+      "true_mapping_covered": false,
+      "feasible_count": 0,
+      "unique_correct": false,
+      "unique_wrong": false,
+      "nearest_unique_correct": false
+    },
+    {
+      "partial_certified": 0,
+      "partial_correct": 0,
+      "partial_wrong": 0,
+      "pair": [
+        1,
+        2
+      ],
+      "held_gas": "EY",
+      "train_conditions": 30,
+      "test_conditions": 10,
+      "empirical_threshold": 0.6510128770578723,
+      "true_mapping_covered": true,
+      "feasible_count": 5040,
+      "unique_correct": false,
+      "unique_wrong": false,
+      "nearest_unique_correct": false
+    },
+    {
+      "partial_certified": 0,
+      "partial_correct": 0,
+      "partial_wrong": 0,
+      "pair": [
+        1,
+        2
+      ],
+      "held_gas": "ME",
+      "train_conditions": 30,
+      "test_conditions": 10,
+      "empirical_threshold": 0.6510128770578723,
+      "true_mapping_covered": true,
+      "feasible_count": 1056,
+      "unique_correct": false,
+      "unique_wrong": false,
+      "nearest_unique_correct": false
+    },
+    {
+      "partial_certified": 1,
+      "partial_correct": 1,
+      "partial_wrong": 0,
+      "pair": [
+        1,
+        3
+      ],
+      "held_gas": "CO",
+      "train_conditions": 30,
+      "test_conditions": 10,
+      "empirical_threshold": 0.6168120583540219,
+      "true_mapping_covered": true,
+      "feasible_count": 1440,
+      "unique_correct": false,
+      "unique_wrong": false,
+      "nearest_unique_correct": false
+    },
+    {
+      "partial_certified": 2,
+      "partial_correct": 2,
+      "partial_wrong": 0,
+      "pair": [
+        1,
+        3
+      ],
+      "held_gas": "EA",
+      "train_conditions": 30,
+      "test_conditions": 10,
+      "empirical_threshold": 0.6168120583540219,
+      "true_mapping_covered": true,
+      "feasible_count": 216,
+      "unique_correct": false,
+      "unique_wrong": false,
+      "nearest_unique_correct": false
+    },
+    {
+      "partial_certified": 0,
+      "partial_correct": 0,
+      "partial_wrong": 0,
+      "pair": [
+        1,
+        3
+      ],
+      "held_gas": "EY",
+      "train_conditions": 30,
+      "test_conditions": 10,
+      "empirical_threshold": 0.5771252737932169,
+      "true_mapping_covered": false,
+      "feasible_count": 3600,
+      "unique_correct": false,
+      "unique_wrong": false,
+      "nearest_unique_correct": false
+    },
+    {
+      "partial_certified": 0,
+      "partial_correct": 0,
+      "partial_wrong": 0,
+      "pair": [
+        1,
+        3
+      ],
+      "held_gas": "ME",
+      "train_conditions": 30,
+      "test_conditions": 10,
+      "empirical_threshold": 0.6168120583540219,
+      "true_mapping_covered": true,
+      "feasible_count": 1464,
+      "unique_correct": false,
+      "unique_wrong": false,
+      "nearest_unique_correct": false
+    },
+    {
+      "partial_certified": 0,
+      "partial_correct": 0,
+      "partial_wrong": 0,
+      "pair": [
+        1,
+        4
+      ],
+      "held_gas": "CO",
+      "train_conditions": 30,
+      "test_conditions": 10,
+      "empirical_threshold": 0.7002854668545123,
+      "true_mapping_covered": true,
+      "feasible_count": 4320,
+      "unique_correct": false,
+      "unique_wrong": false,
+      "nearest_unique_correct": false
+    },
+    {
+      "partial_certified": 3,
+      "partial_correct": 3,
+      "partial_wrong": 0,
+      "pair": [
+        1,
+        4
+      ],
+      "held_gas": "EA",
+      "train_conditions": 30,
+      "test_conditions": 10,
+      "empirical_threshold": 0.7002854668545123,
+      "true_mapping_covered": true,
+      "feasible_count": 36,
+      "unique_correct": false,
+      "unique_wrong": false,
+      "nearest_unique_correct": false
+    },
+    {
+      "partial_certified": 0,
+      "partial_correct": 0,
+      "partial_wrong": 0,
+      "pair": [
+        1,
+        4
+      ],
+      "held_gas": "EY",
+      "train_conditions": 30,
+      "test_conditions": 10,
+      "empirical_threshold": 0.6876212730544283,
+      "true_mapping_covered": false,
+      "feasible_count": 8928,
+      "unique_correct": false,
+      "unique_wrong": false,
+      "nearest_unique_correct": false
+    },
+    {
+      "partial_certified": 0,
+      "partial_correct": 0,
+      "partial_wrong": 0,
+      "pair": [
+        1,
+        4
+      ],
+      "held_gas": "ME",
+      "train_conditions": 30,
+      "test_conditions": 10,
+      "empirical_threshold": 0.7002854668545123,
+      "true_mapping_covered": true,
+      "feasible_count": 996,
+      "unique_correct": false,
+      "unique_wrong": false,
+      "nearest_unique_correct": false
+    },
+    {
+      "partial_certified": 0,
+      "partial_correct": 0,
+      "partial_wrong": 0,
+      "pair": [
+        1,
+        5
+      ],
+      "held_gas": "CO",
+      "train_conditions": 30,
+      "test_conditions": 10,
+      "empirical_threshold": 1.157852969680955,
+      "true_mapping_covered": true,
+      "feasible_count": 40320,
+      "unique_correct": false,
+      "unique_wrong": false,
+      "nearest_unique_correct": false
+    },
+    {
+      "partial_certified": 0,
+      "partial_correct": 0,
+      "partial_wrong": 0,
+      "pair": [
+        1,
+        5
+      ],
+      "held_gas": "EA",
+      "train_conditions": 30,
+      "test_conditions": 10,
+      "empirical_threshold": 1.157852969680955,
+      "true_mapping_covered": true,
+      "feasible_count": 2976,
+      "unique_correct": false,
+      "unique_wrong": false,
+      "nearest_unique_correct": false
+    },
+    {
+      "partial_certified": 0,
+      "partial_correct": 0,
+      "partial_wrong": 0,
+      "pair": [
+        1,
+        5
+      ],
+      "held_gas": "EY",
+      "train_conditions": 30,
+      "test_conditions": 10,
+      "empirical_threshold": 0.7831299460324863,
+      "true_mapping_covered": false,
+      "feasible_count": 4080,
+      "unique_correct": false,
+      "unique_wrong": false,
+      "nearest_unique_correct": false
+    },
+    {
+      "partial_certified": 0,
+      "partial_correct": 0,
+      "partial_wrong": 0,
+      "pair": [
+        1,
+        5
+      ],
+      "held_gas": "ME",
+      "train_conditions": 30,
+      "test_conditions": 10,
+      "empirical_threshold": 1.157852969680955,
+      "true_mapping_covered": true,
+      "feasible_count": 8928,
+      "unique_correct": false,
+      "unique_wrong": false,
+      "nearest_unique_correct": false
+    },
+    {
+      "partial_certified": 1,
+      "partial_correct": 1,
+      "partial_wrong": 0,
+      "pair": [
+        2,
+        3
+      ],
+      "held_gas": "CO",
+      "train_conditions": 30,
+      "test_conditions": 10,
+      "empirical_threshold": 0.3046326528462495,
+      "true_mapping_covered": true,
+      "feasible_count": 2160,
+      "unique_correct": false,
+      "unique_wrong": false,
+      "nearest_unique_correct": false
+    },
+    {
+      "partial_certified": 3,
+      "partial_correct": 3,
+      "partial_wrong": 0,
+      "pair": [
+        2,
+        3
+      ],
+      "held_gas": "EA",
+      "train_conditions": 30,
+      "test_conditions": 10,
+      "empirical_threshold": 0.3046326528462495,
+      "true_mapping_covered": true,
+      "feasible_count": 8,
+      "unique_correct": false,
+      "unique_wrong": false,
+      "nearest_unique_correct": false
+    },
+    {
+      "partial_certified": 1,
+      "partial_correct": 1,
+      "partial_wrong": 0,
+      "pair": [
+        2,
+        3
+      ],
+      "held_gas": "EY",
+      "train_conditions": 30,
+      "test_conditions": 10,
+      "empirical_threshold": 0.3046326528462495,
+      "true_mapping_covered": true,
+      "feasible_count": 228,
+      "unique_correct": false,
+      "unique_wrong": false,
+      "nearest_unique_correct": false
+    },
+    {
+      "partial_certified": 0,
+      "partial_correct": 0,
+      "partial_wrong": 0,
+      "pair": [
+        2,
+        3
+      ],
+      "held_gas": "ME",
+      "train_conditions": 30,
+      "test_conditions": 10,
+      "empirical_threshold": 0.27898020215128927,
+      "true_mapping_covered": false,
+      "feasible_count": 0,
+      "unique_correct": false,
+      "unique_wrong": false,
+      "nearest_unique_correct": false
+    },
+    {
+      "partial_certified": 0,
+      "partial_correct": 0,
+      "partial_wrong": 0,
+      "pair": [
+        2,
+        4
+      ],
+      "held_gas": "CO",
+      "train_conditions": 30,
+      "test_conditions": 10,
+      "empirical_threshold": 0.5546384426333578,
+      "true_mapping_covered": true,
+      "feasible_count": 6480,
+      "unique_correct": false,
+      "unique_wrong": false,
+      "nearest_unique_correct": false
+    },
+    {
+      "partial_certified": 0,
+      "partial_correct": 0,
+      "partial_wrong": 0,
+      "pair": [
+        2,
+        4
+      ],
+      "held_gas": "EA",
+      "train_conditions": 30,
+      "test_conditions": 10,
+      "empirical_threshold": 0.40248254719941534,
+      "true_mapping_covered": false,
+      "feasible_count": 0,
+      "unique_correct": false,
+      "unique_wrong": false,
+      "nearest_unique_correct": false
+    },
+    {
+      "partial_certified": 0,
+      "partial_correct": 0,
+      "partial_wrong": 0,
+      "pair": [
+        2,
+        4
+      ],
+      "held_gas": "EY",
+      "train_conditions": 30,
+      "test_conditions": 10,
+      "empirical_threshold": 0.5546384426333578,
+      "true_mapping_covered": true,
+      "feasible_count": 6048,
+      "unique_correct": false,
+      "unique_wrong": false,
+      "nearest_unique_correct": false
+    },
+    {
+      "partial_certified": 0,
+      "partial_correct": 0,
+      "partial_wrong": 0,
+      "pair": [
+        2,
+        4
+      ],
+      "held_gas": "ME",
+      "train_conditions": 30,
+      "test_conditions": 10,
+      "empirical_threshold": 0.5546384426333578,
+      "true_mapping_covered": true,
+      "feasible_count": 504,
+      "unique_correct": false,
+      "unique_wrong": false,
+      "nearest_unique_correct": false
+    },
+    {
+      "partial_certified": 0,
+      "partial_correct": 0,
+      "partial_wrong": 0,
+      "pair": [
+        2,
+        5
+      ],
+      "held_gas": "CO",
+      "train_conditions": 30,
+      "test_conditions": 10,
+      "empirical_threshold": 0.7014651356653809,
+      "true_mapping_covered": true,
+      "feasible_count": 20160,
+      "unique_correct": false,
+      "unique_wrong": false,
+      "nearest_unique_correct": false
+    },
+    {
+      "partial_certified": 1,
+      "partial_correct": 1,
+      "partial_wrong": 0,
+      "pair": [
+        2,
+        5
+      ],
+      "held_gas": "EA",
+      "train_conditions": 30,
+      "test_conditions": 10,
+      "empirical_threshold": 0.7014651356653809,
+      "true_mapping_covered": true,
+      "feasible_count": 264,
+      "unique_correct": false,
+      "unique_wrong": false,
+      "nearest_unique_correct": false
+    },
+    {
+      "partial_certified": 0,
+      "partial_correct": 0,
+      "partial_wrong": 0,
+      "pair": [
+        2,
+        5
+      ],
+      "held_gas": "EY",
+      "train_conditions": 30,
+      "test_conditions": 10,
+      "empirical_threshold": 0.6039003426826749,
+      "true_mapping_covered": false,
+      "feasible_count": 9360,
+      "unique_correct": false,
+      "unique_wrong": false,
+      "nearest_unique_correct": false
+    },
+    {
+      "partial_certified": 0,
+      "partial_correct": 0,
+      "partial_wrong": 0,
+      "pair": [
+        2,
+        5
+      ],
+      "held_gas": "ME",
+      "train_conditions": 30,
+      "test_conditions": 10,
+      "empirical_threshold": 0.7014651356653809,
+      "true_mapping_covered": true,
+      "feasible_count": 672,
+      "unique_correct": false,
+      "unique_wrong": false,
+      "nearest_unique_correct": false
+    },
+    {
+      "partial_certified": 1,
+      "partial_correct": 1,
+      "partial_wrong": 0,
+      "pair": [
+        3,
+        4
+      ],
+      "held_gas": "CO",
+      "train_conditions": 30,
+      "test_conditions": 10,
+      "empirical_threshold": 0.4691056485504541,
+      "true_mapping_covered": true,
+      "feasible_count": 5040,
+      "unique_correct": false,
+      "unique_wrong": false,
+      "nearest_unique_correct": false
+    },
+    {
+      "partial_certified": 0,
+      "partial_correct": 0,
+      "partial_wrong": 0,
+      "pair": [
+        3,
+        4
+      ],
+      "held_gas": "EA",
+      "train_conditions": 30,
+      "test_conditions": 10,
+      "empirical_threshold": 0.32581721189015855,
+      "true_mapping_covered": false,
+      "feasible_count": 0,
+      "unique_correct": false,
+      "unique_wrong": false,
+      "nearest_unique_correct": false
+    },
+    {
+      "partial_certified": 0,
+      "partial_correct": 0,
+      "partial_wrong": 0,
+      "pair": [
+        3,
+        4
+      ],
+      "held_gas": "EY",
+      "train_conditions": 30,
+      "test_conditions": 10,
+      "empirical_threshold": 0.4691056485504541,
+      "true_mapping_covered": true,
+      "feasible_count": 3072,
+      "unique_correct": false,
+      "unique_wrong": false,
+      "nearest_unique_correct": false
+    },
+    {
+      "partial_certified": 0,
+      "partial_correct": 0,
+      "partial_wrong": 0,
+      "pair": [
+        3,
+        4
+      ],
+      "held_gas": "ME",
+      "train_conditions": 30,
+      "test_conditions": 10,
+      "empirical_threshold": 0.4691056485504541,
+      "true_mapping_covered": true,
+      "feasible_count": 120,
+      "unique_correct": false,
+      "unique_wrong": false,
+      "nearest_unique_correct": false
+    },
+    {
+      "partial_certified": 0,
+      "partial_correct": 0,
+      "partial_wrong": 0,
+      "pair": [
+        3,
+        5
+      ],
+      "held_gas": "CO",
+      "train_conditions": 30,
+      "test_conditions": 10,
+      "empirical_threshold": 0.8675899039855715,
+      "true_mapping_covered": true,
+      "feasible_count": 40320,
+      "unique_correct": false,
+      "unique_wrong": false,
+      "nearest_unique_correct": false
+    },
+    {
+      "partial_certified": 0,
+      "partial_correct": 0,
+      "partial_wrong": 0,
+      "pair": [
+        3,
+        5
+      ],
+      "held_gas": "EA",
+      "train_conditions": 30,
+      "test_conditions": 10,
+      "empirical_threshold": 0.8093573050514073,
+      "true_mapping_covered": false,
+      "feasible_count": 0,
+      "unique_correct": false,
+      "unique_wrong": false,
+      "nearest_unique_correct": false
+    },
+    {
+      "partial_certified": 0,
+      "partial_correct": 0,
+      "partial_wrong": 0,
+      "pair": [
+        3,
+        5
+      ],
+      "held_gas": "EY",
+      "train_conditions": 30,
+      "test_conditions": 10,
+      "empirical_threshold": 0.8675899039855715,
+      "true_mapping_covered": true,
+      "feasible_count": 20160,
+      "unique_correct": false,
+      "unique_wrong": false,
+      "nearest_unique_correct": false
+    },
+    {
+      "partial_certified": 0,
+      "partial_correct": 0,
+      "partial_wrong": 0,
+      "pair": [
+        3,
+        5
+      ],
+      "held_gas": "ME",
+      "train_conditions": 30,
+      "test_conditions": 10,
+      "empirical_threshold": 0.8675899039855715,
+      "true_mapping_covered": true,
+      "feasible_count": 3312,
+      "unique_correct": false,
+      "unique_wrong": false,
+      "nearest_unique_correct": false
+    },
+    {
+      "partial_certified": 0,
+      "partial_correct": 0,
+      "partial_wrong": 0,
+      "pair": [
+        4,
+        5
+      ],
+      "held_gas": "CO",
+      "train_conditions": 30,
+      "test_conditions": 10,
+      "empirical_threshold": 0.98573493408901,
+      "true_mapping_covered": true,
+      "feasible_count": 40320,
+      "unique_correct": false,
+      "unique_wrong": false,
+      "nearest_unique_correct": false
+    },
+    {
+      "partial_certified": 0,
+      "partial_correct": 0,
+      "partial_wrong": 0,
+      "pair": [
+        4,
+        5
+      ],
+      "held_gas": "EA",
+      "train_conditions": 30,
+      "test_conditions": 10,
+      "empirical_threshold": 0.6559295525076205,
+      "true_mapping_covered": false,
+      "feasible_count": 0,
+      "unique_correct": false,
+      "unique_wrong": false,
+      "nearest_unique_correct": false
+    },
+    {
+      "partial_certified": 0,
+      "partial_correct": 0,
+      "partial_wrong": 0,
+      "pair": [
+        4,
+        5
+      ],
+      "held_gas": "EY",
+      "train_conditions": 30,
+      "test_conditions": 10,
+      "empirical_threshold": 0.98573493408901,
+      "true_mapping_covered": true,
+      "feasible_count": 40320,
+      "unique_correct": false,
+      "unique_wrong": false,
+      "nearest_unique_correct": false
+    },
+    {
+      "partial_certified": 0,
+      "partial_correct": 0,
+      "partial_wrong": 0,
+      "pair": [
+        4,
+        5
+      ],
+      "held_gas": "ME",
+      "train_conditions": 30,
+      "test_conditions": 10,
+      "empirical_threshold": 0.98573493408901,
+      "true_mapping_covered": true,
+      "feasible_count": 2880,
+      "unique_correct": false,
+      "unique_wrong": false,
+      "nearest_unique_correct": false
+    }
+  ],
+  "limitations": [
+    "EXPLORATORY follow-up on previously inspected folds; not independent confirmation.",
+    "Known aligned hardware channels; masking labels is a benchmark, not natural wiring changes.",
+    "Pair-specific training threshold uses known channel identities, so it is not calibration-free.",
+    "Held-out gas conditions are correlated across folds; empirical threshold is not a certified error bound.",
+    "Identity baseline is perfect for this dataset by construction; no deployment savings or actuation claims."
+  ],
+  "archive_sha256": "e8801de3a98d3db2b48fccf0be4d681879a1441f5732ac6fbee1c48a05b49167"
+}
