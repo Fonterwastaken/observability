@@ -134,6 +134,123 @@ jobs:
           #print axioms trap_impossible
           #print axioms compose_contract
           
+          /- Finite list strategy: sufficiency and necessity of the mixed-belief cover.
+             Lists may contain duplicates; strict length descent still holds. -/
+          theorem pct_filter_length_le {A : Type} (p : A → Bool) (xs : List A) :
+              (xs.filter p).length ≤ xs.length := by
+            induction xs with
+            | nil => simp
+            | cons x xs ih =>
+              cases hp : p x <;> simp [List.filter_cons, hp] <;> omega
+          
+          theorem pct_filter_length_lt {A : Type} (p : A → Bool) (xs : List A)
+              (x : A) (hx : x ∈ xs) (hp : p x = false) :
+              (xs.filter p).length < xs.length := by
+            induction xs with
+            | nil => simp at hx
+            | cons a xs ih =>
+              simp only [List.mem_cons] at hx
+              rcases hx with rfl | hx
+              · have hle := pct_filter_length_le p xs
+                simp [List.filter_cons, hp] <;> omega
+              · have hlt := ih hx
+                cases ha : p a <;> simp [List.filter_cons, ha] <;> omega
+          
+          def Splits {H E Y : Type} (safe : E → H → Prop) (q : E → H → Y)
+              (B : List H) (e : E) : Prop :=
+            SafeAt (fun h => h ∈ B) safe e ∧
+            ∃ x y, x ∈ B ∧ y ∈ B ∧ q e x ≠ q e y
+          
+          inductive Plan {H E Y L : Type} [DecidableEq Y]
+              (safe : E → H → Prop) (q : E → H → Y) (label : H → L) :
+              List H → Prop where
+            | done (B : List H) (hp : Pure (fun h => h ∈ B) label) :
+                Plan safe q label B
+            | step (B : List H) (e : E) (he : SafeAt (fun h => h ∈ B) safe e)
+                (branches : ∀ h, h ∈ B →
+                  Plan safe q label (B.filter (fun g => decide (q e g = q e h)))) :
+                Plan safe q label B
+          
+          theorem plan_of_splits {H E Y L : Type} [DecidableEq Y]
+              {safe : E → H → Prop} {q : E → H → Y} {label : H → L}
+              (root : List H)
+              (hsplit : ∀ B : List H,
+                Subset (fun h => h ∈ B) (fun h => h ∈ root) →
+                ¬ Pure (fun h => h ∈ B) label → ∃ e, Splits safe q B e) :
+              Plan safe q label root := by
+            classical
+            have aux : ∀ n (B : List H), B.length ≤ n →
+                Subset (fun h => h ∈ B) (fun h => h ∈ root) →
+                Plan safe q label B := by
+              intro n
+              induction n with
+              | zero =>
+                intro B hn hs
+                cases B with
+                | nil =>
+                  apply Plan.done
+                  intro h g hh hg
+                  simp at hh
+                | cons a B => simp at hn
+              | succ n ih =>
+                intro B hn hs
+                by_cases hp : Pure (fun h => h ∈ B) label
+                · exact Plan.done B hp
+                · obtain ⟨e, he, x, y, hx, hy, hxy⟩ := hsplit B hs hp
+                  apply Plan.step B e he
+                  intro h hh
+                  obtain ⟨g, hg, hneq⟩ : ∃ g, g ∈ B ∧ q e g ≠ q e h := by
+                    by_cases hxh : q e x = q e h
+                    · exact ⟨y, hy, fun hyh => hxy (hxh.trans hyh.symm)⟩
+                    · exact ⟨x, hx, hxh⟩
+                  have hfalse : decide (q e g = q e h) = false := by simp [hneq]
+                  have hlt := pct_filter_length_lt (fun z => decide (q e z = q e h)) B g hg hfalse
+                  apply ih _ (by omega)
+                  intro z hz
+                  exact hs z (List.mem_filter.mp hz).1
+            exact aux root.length root (Nat.le_refl _) (fun _ h => h)
+          
+          theorem plan_excludes_trap {H E Y L : Type} [DecidableEq Y]
+              {safe : E → H → Prop} {q : E → H → Y} {label : H → L}
+              {B : List H} {W : H → Prop} {h : H}
+              (ht : Trap W safe q label) (hh : W h)
+              (d : Plan safe q label B) (hs : Subset W (fun g => g ∈ B)) :
+              False := by
+            induction d with
+            | done B hp => exact (mixed_superset ht.1 hs) hp
+            | step B e he branches ih =>
+              have hB := hs h hh
+              apply ih h hB
+              intro g hg
+              have hq := ht.2 e (safe_restrict hs he) g h hg hh
+              exact List.mem_filter.mpr ⟨hs g hg, by simp [hq]⟩
+          
+          theorem plan_iff_mixed_belief_cover {H E Y L : Type} [DecidableEq Y]
+              {safe : E → H → Prop} {q : E → H → Y} {label : H → L}
+              (root : List H) :
+              Plan safe q label root ↔
+                (∀ B : List H, Subset (fun h => h ∈ B) (fun h => h ∈ root) →
+                  ¬ Pure (fun h => h ∈ B) label → ∃ e, Splits safe q B e) := by
+            classical
+            constructor
+            · intro d B hs hm
+              by_contra hn
+              have ht : Trap (fun h => h ∈ B) safe q label := by
+                refine ⟨hm, ?_⟩
+                intro e he h g hh hg
+                by_contra hneq
+                exact hn ⟨e, he, h, g, hh, hg, hneq⟩
+              have hne : ∃ h, h ∈ B := by
+                by_contra hempty
+                apply hm
+                intro h g hh hg
+                exact False.elim (hempty ⟨h, hh⟩)
+              obtain ⟨h, hh⟩ := hne
+              exact plan_excludes_trap ht hh d hs
+            · exact plan_of_splits root
+          
+          #print axioms plan_iff_mixed_belief_cover
+          
           end PCT
           PCT_EOF
           "$HOME/.elan/bin/lean" PCT.lean
