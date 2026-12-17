@@ -155,4 +155,55 @@ theorem noisy_anchor_forces_support {V : Type} (x y : V → Int)
 #print axioms shared_zero_forces_support
 #print axioms noisy_anchor_forces_support
 
+
+def supportWeight {V : Type} (C : List V) (x : V → Int) : Nat :=
+  (C.filter (fun v => decide (x v ≠ 0))).length
+
+theorem support_weight_cover {V : Type} (C : List V) (x y : V → Int)
+    (hc : ∀ v, v ∈ C → ¬ (x v = 0 ∧ y v = 0)) :
+    C.length ≤ supportWeight C x + supportWeight C y := by
+  induction C with
+  | nil => simp [supportWeight]
+  | cons v C ih =>
+    have ht := ih (fun u hu => hc u (List.mem_cons_of_mem _ hu))
+    have hv := hc v (List.mem_cons_self _ _)
+    by_cases hx : x v = 0 <;> by_cases hy : y v = 0
+    · exact False.elim (hv ⟨hx, hy⟩)
+    · simp [supportWeight, List.filter_cons, hx, hy] at ht ⊢
+      omega
+    · simp [supportWeight, List.filter_cons, hx, hy] at ht ⊢
+      omega
+    · simp [supportWeight, List.filter_cons, hx, hy] at ht ⊢
+      omega
+
+theorem distinct_support_weight_bound {V : Type} (C : List V) (x y : V → Int)
+    (w : V) {delta : Int}
+    (hx : Gap (x w) delta) (hy : Gap (y w) delta)
+    (different : ¬ (x w = 0 ↔ y w = 0))
+    (paths : ∀ u, u ∈ C → ∃ r : Int,
+       Chain (fun v => x v - y v) u w r ∧ r < delta) :
+    C.length ≤ supportWeight C x + supportWeight C y := by
+  apply support_weight_cover
+  intro u hu hzero
+  obtain ⟨r, p, hr⟩ := paths u hu
+  exact different (shared_zero_forces_support x y hzero p hr hx hy)
+
+-- This combines the physical path margin and sparse budget arithmetic:
+-- each ambiguous block must contain a strict majority of minimum faults.
+theorem noisy_block_majority {V : Type} (C : List V) (x y : V → Int)
+    (w : V) {delta : Int} {total budget : Nat}
+    (hx : Gap (x w) delta) (hy : Gap (y w) delta)
+    (different : ¬ (x w = 0 ↔ y w = 0))
+    (paths : ∀ u, u ∈ C → ∃ r : Int,
+       Chain (fun v => x v - y v) u w r ∧ r < delta)
+    (hsize : budget < C.length)
+    (hpossible : total + supportWeight C y ≤ budget + supportWeight C x) :
+    total < 2 * supportWeight C x := by
+  have hc := distinct_support_weight_bound C x y w hx hy different paths
+  omega
+
+#print axioms support_weight_cover
+#print axioms distinct_support_weight_bound
+#print axioms noisy_block_majority
+
 end PCT.Noise
