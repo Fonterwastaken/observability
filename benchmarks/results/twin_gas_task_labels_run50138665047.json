@@ -1,0 +1,1248 @@
+{
+  "summary": {
+    "valid_recordings": 639,
+    "skipped_recordings": 1,
+    "common_conditions": 40,
+    "folds": 30,
+    "boards": 5,
+    "true_map_covered": 20,
+    "empty": 10,
+    "tasks": {
+      "pin": {
+        "issued": 19,
+        "correct": 19,
+        "wrong": 0,
+        "full_correct": 0,
+        "nearest_correct": 238,
+        "nearest_issued": 240
+      },
+      "model": {
+        "issued": 37,
+        "correct": 37,
+        "wrong": 0,
+        "full_correct": 0,
+        "nearest_correct": 238,
+        "nearest_issued": 240
+      },
+      "heater": {
+        "issued": 25,
+        "correct": 25,
+        "wrong": 0,
+        "full_correct": 0,
+        "nearest_correct": 240,
+        "nearest_issued": 240
+      }
+    },
+    "tasks_per_property": 240
+  },
+  "folds": [
+    {
+      "held_board": 1,
+      "train": [
+        2,
+        3
+      ],
+      "cal": [
+        4,
+        5
+      ],
+      "threshold": 0.4507057071957823,
+      "true_map_covered": true,
+      "feasible_count": 960,
+      "tasks": {
+        "pin": {
+          "issued": 0,
+          "correct": 0,
+          "wrong": 0,
+          "full_correct": false,
+          "nearest_correct": 8,
+          "nearest_issued": 8
+        },
+        "model": {
+          "issued": 2,
+          "correct": 2,
+          "wrong": 0,
+          "full_correct": false,
+          "nearest_correct": 8,
+          "nearest_issued": 8
+        },
+        "heater": {
+          "issued": 0,
+          "correct": 0,
+          "wrong": 0,
+          "full_correct": false,
+          "nearest_correct": 8,
+          "nearest_issued": 8
+        }
+      }
+    },
+    {
+      "held_board": 1,
+      "train": [
+        2,
+        4
+      ],
+      "cal": [
+        3,
+        5
+      ],
+      "threshold": 0.46251154280130924,
+      "true_map_covered": true,
+      "feasible_count": 768,
+      "tasks": {
+        "pin": {
+          "issued": 0,
+          "correct": 0,
+          "wrong": 0,
+          "full_correct": false,
+          "nearest_correct": 8,
+          "nearest_issued": 8
+        },
+        "model": {
+          "issued": 2,
+          "correct": 2,
+          "wrong": 0,
+          "full_correct": false,
+          "nearest_correct": 8,
+          "nearest_issued": 8
+        },
+        "heater": {
+          "issued": 0,
+          "correct": 0,
+          "wrong": 0,
+          "full_correct": false,
+          "nearest_correct": 8,
+          "nearest_issued": 8
+        }
+      }
+    },
+    {
+      "held_board": 1,
+      "train": [
+        2,
+        5
+      ],
+      "cal": [
+        3,
+        4
+      ],
+      "threshold": 0.33604965166981127,
+      "true_map_covered": false,
+      "feasible_count": 0,
+      "tasks": {
+        "pin": {
+          "issued": 0,
+          "correct": 0,
+          "wrong": 0,
+          "full_correct": false,
+          "nearest_correct": 8,
+          "nearest_issued": 8
+        },
+        "model": {
+          "issued": 0,
+          "correct": 0,
+          "wrong": 0,
+          "full_correct": false,
+          "nearest_correct": 8,
+          "nearest_issued": 8
+        },
+        "heater": {
+          "issued": 0,
+          "correct": 0,
+          "wrong": 0,
+          "full_correct": false,
+          "nearest_correct": 8,
+          "nearest_issued": 8
+        }
+      }
+    },
+    {
+      "held_board": 1,
+      "train": [
+        3,
+        4
+      ],
+      "cal": [
+        2,
+        5
+      ],
+      "threshold": 0.5100481297557777,
+      "true_map_covered": true,
+      "feasible_count": 960,
+      "tasks": {
+        "pin": {
+          "issued": 0,
+          "correct": 0,
+          "wrong": 0,
+          "full_correct": false,
+          "nearest_correct": 6,
+          "nearest_issued": 8
+        },
+        "model": {
+          "issued": 2,
+          "correct": 2,
+          "wrong": 0,
+          "full_correct": false,
+          "nearest_correct": 6,
+          "nearest_issued": 8
+        },
+        "heater": {
+          "issued": 0,
+          "correct": 0,
+          "wrong": 0,
+          "full_correct": false,
+          "nearest_correct": 8,
+          "nearest_issued": 8
+        }
+      }
+    },
+    {
+      "held_board": 1,
+      "train": [
+        3,
+        5
+      ],
+      "cal": [
+        2,
+        4
+      ],
+      "threshold": 0.29953926103189615,
+      "true_map_covered": false,
+      "feasible_count": 0,
+      "tasks": {
+        "pin": {
+          "issued": 0,
+          "correct": 0,
+          "wrong": 0,
+          "full_correct": false,
+          "nearest_correct": 8,
+          "nearest_issued": 8
+        },
+        "model": {
+          "issued": 0,
+          "correct": 0,
+          "wrong": 0,
+          "full_correct": false,
+          "nearest_correct": 8,
+          "nearest_issued": 8
+        },
+        "heater": {
+          "issued": 0,
+          "correct": 0,
+          "wrong": 0,
+          "full_correct": false,
+          "nearest_correct": 8,
+          "nearest_issued": 8
+        }
+      }
+    },
+    {
+      "held_board": 1,
+      "train": [
+        4,
+        5
+      ],
+      "cal": [
+        2,
+        3
+      ],
+      "threshold": 0.3125052626345482,
+      "true_map_covered": false,
+      "feasible_count": 0,
+      "tasks": {
+        "pin": {
+          "issued": 0,
+          "correct": 0,
+          "wrong": 0,
+          "full_correct": false,
+          "nearest_correct": 8,
+          "nearest_issued": 8
+        },
+        "model": {
+          "issued": 0,
+          "correct": 0,
+          "wrong": 0,
+          "full_correct": false,
+          "nearest_correct": 8,
+          "nearest_issued": 8
+        },
+        "heater": {
+          "issued": 0,
+          "correct": 0,
+          "wrong": 0,
+          "full_correct": false,
+          "nearest_correct": 8,
+          "nearest_issued": 8
+        }
+      }
+    },
+    {
+      "held_board": 2,
+      "train": [
+        1,
+        3
+      ],
+      "cal": [
+        4,
+        5
+      ],
+      "threshold": 0.47362520896425764,
+      "true_map_covered": true,
+      "feasible_count": 1440,
+      "tasks": {
+        "pin": {
+          "issued": 0,
+          "correct": 0,
+          "wrong": 0,
+          "full_correct": false,
+          "nearest_correct": 8,
+          "nearest_issued": 8
+        },
+        "model": {
+          "issued": 2,
+          "correct": 2,
+          "wrong": 0,
+          "full_correct": false,
+          "nearest_correct": 8,
+          "nearest_issued": 8
+        },
+        "heater": {
+          "issued": 0,
+          "correct": 0,
+          "wrong": 0,
+          "full_correct": false,
+          "nearest_correct": 8,
+          "nearest_issued": 8
+        }
+      }
+    },
+    {
+      "held_board": 2,
+      "train": [
+        1,
+        4
+      ],
+      "cal": [
+        3,
+        5
+      ],
+      "threshold": 0.4853496103966204,
+      "true_map_covered": true,
+      "feasible_count": 1200,
+      "tasks": {
+        "pin": {
+          "issued": 0,
+          "correct": 0,
+          "wrong": 0,
+          "full_correct": false,
+          "nearest_correct": 8,
+          "nearest_issued": 8
+        },
+        "model": {
+          "issued": 2,
+          "correct": 2,
+          "wrong": 0,
+          "full_correct": false,
+          "nearest_correct": 8,
+          "nearest_issued": 8
+        },
+        "heater": {
+          "issued": 0,
+          "correct": 0,
+          "wrong": 0,
+          "full_correct": false,
+          "nearest_correct": 8,
+          "nearest_issued": 8
+        }
+      }
+    },
+    {
+      "held_board": 2,
+      "train": [
+        1,
+        5
+      ],
+      "cal": [
+        3,
+        4
+      ],
+      "threshold": 0.31700828114634305,
+      "true_map_covered": true,
+      "feasible_count": 216,
+      "tasks": {
+        "pin": {
+          "issued": 0,
+          "correct": 0,
+          "wrong": 0,
+          "full_correct": false,
+          "nearest_correct": 8,
+          "nearest_issued": 8
+        },
+        "model": {
+          "issued": 2,
+          "correct": 2,
+          "wrong": 0,
+          "full_correct": false,
+          "nearest_correct": 8,
+          "nearest_issued": 8
+        },
+        "heater": {
+          "issued": 0,
+          "correct": 0,
+          "wrong": 0,
+          "full_correct": false,
+          "nearest_correct": 8,
+          "nearest_issued": 8
+        }
+      }
+    },
+    {
+      "held_board": 2,
+      "train": [
+        3,
+        4
+      ],
+      "cal": [
+        1,
+        5
+      ],
+      "threshold": 0.5100481297557777,
+      "true_map_covered": true,
+      "feasible_count": 384,
+      "tasks": {
+        "pin": {
+          "issued": 2,
+          "correct": 2,
+          "wrong": 0,
+          "full_correct": false,
+          "nearest_correct": 8,
+          "nearest_issued": 8
+        },
+        "model": {
+          "issued": 2,
+          "correct": 2,
+          "wrong": 0,
+          "full_correct": false,
+          "nearest_correct": 8,
+          "nearest_issued": 8
+        },
+        "heater": {
+          "issued": 2,
+          "correct": 2,
+          "wrong": 0,
+          "full_correct": false,
+          "nearest_correct": 8,
+          "nearest_issued": 8
+        }
+      }
+    },
+    {
+      "held_board": 2,
+      "train": [
+        3,
+        5
+      ],
+      "cal": [
+        1,
+        4
+      ],
+      "threshold": 0.5247515409840798,
+      "true_map_covered": true,
+      "feasible_count": 1200,
+      "tasks": {
+        "pin": {
+          "issued": 0,
+          "correct": 0,
+          "wrong": 0,
+          "full_correct": false,
+          "nearest_correct": 8,
+          "nearest_issued": 8
+        },
+        "model": {
+          "issued": 2,
+          "correct": 2,
+          "wrong": 0,
+          "full_correct": false,
+          "nearest_correct": 8,
+          "nearest_issued": 8
+        },
+        "heater": {
+          "issued": 0,
+          "correct": 0,
+          "wrong": 0,
+          "full_correct": false,
+          "nearest_correct": 8,
+          "nearest_issued": 8
+        }
+      }
+    },
+    {
+      "held_board": 2,
+      "train": [
+        4,
+        5
+      ],
+      "cal": [
+        1,
+        3
+      ],
+      "threshold": 0.5399046159042024,
+      "true_map_covered": true,
+      "feasible_count": 480,
+      "tasks": {
+        "pin": {
+          "issued": 0,
+          "correct": 0,
+          "wrong": 0,
+          "full_correct": false,
+          "nearest_correct": 8,
+          "nearest_issued": 8
+        },
+        "model": {
+          "issued": 2,
+          "correct": 2,
+          "wrong": 0,
+          "full_correct": false,
+          "nearest_correct": 8,
+          "nearest_issued": 8
+        },
+        "heater": {
+          "issued": 0,
+          "correct": 0,
+          "wrong": 0,
+          "full_correct": false,
+          "nearest_correct": 8,
+          "nearest_issued": 8
+        }
+      }
+    },
+    {
+      "held_board": 3,
+      "train": [
+        1,
+        2
+      ],
+      "cal": [
+        4,
+        5
+      ],
+      "threshold": 0.42938785539589036,
+      "true_map_covered": true,
+      "feasible_count": 960,
+      "tasks": {
+        "pin": {
+          "issued": 0,
+          "correct": 0,
+          "wrong": 0,
+          "full_correct": false,
+          "nearest_correct": 8,
+          "nearest_issued": 8
+        },
+        "model": {
+          "issued": 2,
+          "correct": 2,
+          "wrong": 0,
+          "full_correct": false,
+          "nearest_correct": 8,
+          "nearest_issued": 8
+        },
+        "heater": {
+          "issued": 0,
+          "correct": 0,
+          "wrong": 0,
+          "full_correct": false,
+          "nearest_correct": 8,
+          "nearest_issued": 8
+        }
+      }
+    },
+    {
+      "held_board": 3,
+      "train": [
+        1,
+        4
+      ],
+      "cal": [
+        2,
+        5
+      ],
+      "threshold": 0.4853496103966204,
+      "true_map_covered": true,
+      "feasible_count": 408,
+      "tasks": {
+        "pin": {
+          "issued": 2,
+          "correct": 2,
+          "wrong": 0,
+          "full_correct": false,
+          "nearest_correct": 8,
+          "nearest_issued": 8
+        },
+        "model": {
+          "issued": 2,
+          "correct": 2,
+          "wrong": 0,
+          "full_correct": false,
+          "nearest_correct": 8,
+          "nearest_issued": 8
+        },
+        "heater": {
+          "issued": 2,
+          "correct": 2,
+          "wrong": 0,
+          "full_correct": false,
+          "nearest_correct": 8,
+          "nearest_issued": 8
+        }
+      }
+    },
+    {
+      "held_board": 3,
+      "train": [
+        1,
+        5
+      ],
+      "cal": [
+        2,
+        4
+      ],
+      "threshold": 0.31700828114634305,
+      "true_map_covered": true,
+      "feasible_count": 60,
+      "tasks": {
+        "pin": {
+          "issued": 2,
+          "correct": 2,
+          "wrong": 0,
+          "full_correct": false,
+          "nearest_correct": 8,
+          "nearest_issued": 8
+        },
+        "model": {
+          "issued": 2,
+          "correct": 2,
+          "wrong": 0,
+          "full_correct": false,
+          "nearest_correct": 8,
+          "nearest_issued": 8
+        },
+        "heater": {
+          "issued": 2,
+          "correct": 2,
+          "wrong": 0,
+          "full_correct": false,
+          "nearest_correct": 8,
+          "nearest_issued": 8
+        }
+      }
+    },
+    {
+      "held_board": 3,
+      "train": [
+        2,
+        4
+      ],
+      "cal": [
+        1,
+        5
+      ],
+      "threshold": 0.46251154280130924,
+      "true_map_covered": true,
+      "feasible_count": 276,
+      "tasks": {
+        "pin": {
+          "issued": 2,
+          "correct": 2,
+          "wrong": 0,
+          "full_correct": false,
+          "nearest_correct": 8,
+          "nearest_issued": 8
+        },
+        "model": {
+          "issued": 2,
+          "correct": 2,
+          "wrong": 0,
+          "full_correct": false,
+          "nearest_correct": 8,
+          "nearest_issued": 8
+        },
+        "heater": {
+          "issued": 2,
+          "correct": 2,
+          "wrong": 0,
+          "full_correct": false,
+          "nearest_correct": 8,
+          "nearest_issued": 8
+        }
+      }
+    },
+    {
+      "held_board": 3,
+      "train": [
+        2,
+        5
+      ],
+      "cal": [
+        1,
+        4
+      ],
+      "threshold": 0.5177981979368755,
+      "true_map_covered": true,
+      "feasible_count": 504,
+      "tasks": {
+        "pin": {
+          "issued": 2,
+          "correct": 2,
+          "wrong": 0,
+          "full_correct": false,
+          "nearest_correct": 8,
+          "nearest_issued": 8
+        },
+        "model": {
+          "issued": 2,
+          "correct": 2,
+          "wrong": 0,
+          "full_correct": false,
+          "nearest_correct": 8,
+          "nearest_issued": 8
+        },
+        "heater": {
+          "issued": 2,
+          "correct": 2,
+          "wrong": 0,
+          "full_correct": false,
+          "nearest_correct": 8,
+          "nearest_issued": 8
+        }
+      }
+    },
+    {
+      "held_board": 3,
+      "train": [
+        4,
+        5
+      ],
+      "cal": [
+        1,
+        2
+      ],
+      "threshold": 0.5399046159042024,
+      "true_map_covered": true,
+      "feasible_count": 408,
+      "tasks": {
+        "pin": {
+          "issued": 1,
+          "correct": 1,
+          "wrong": 0,
+          "full_correct": false,
+          "nearest_correct": 8,
+          "nearest_issued": 8
+        },
+        "model": {
+          "issued": 1,
+          "correct": 1,
+          "wrong": 0,
+          "full_correct": false,
+          "nearest_correct": 8,
+          "nearest_issued": 8
+        },
+        "heater": {
+          "issued": 2,
+          "correct": 2,
+          "wrong": 0,
+          "full_correct": false,
+          "nearest_correct": 8,
+          "nearest_issued": 8
+        }
+      }
+    },
+    {
+      "held_board": 4,
+      "train": [
+        1,
+        2
+      ],
+      "cal": [
+        3,
+        5
+      ],
+      "threshold": 0.42938785539589036,
+      "true_map_covered": true,
+      "feasible_count": 132,
+      "tasks": {
+        "pin": {
+          "issued": 2,
+          "correct": 2,
+          "wrong": 0,
+          "full_correct": false,
+          "nearest_correct": 8,
+          "nearest_issued": 8
+        },
+        "model": {
+          "issued": 2,
+          "correct": 2,
+          "wrong": 0,
+          "full_correct": false,
+          "nearest_correct": 8,
+          "nearest_issued": 8
+        },
+        "heater": {
+          "issued": 3,
+          "correct": 3,
+          "wrong": 0,
+          "full_correct": false,
+          "nearest_correct": 8,
+          "nearest_issued": 8
+        }
+      }
+    },
+    {
+      "held_board": 4,
+      "train": [
+        1,
+        3
+      ],
+      "cal": [
+        2,
+        5
+      ],
+      "threshold": 0.47362520896425764,
+      "true_map_covered": true,
+      "feasible_count": 192,
+      "tasks": {
+        "pin": {
+          "issued": 2,
+          "correct": 2,
+          "wrong": 0,
+          "full_correct": false,
+          "nearest_correct": 8,
+          "nearest_issued": 8
+        },
+        "model": {
+          "issued": 2,
+          "correct": 2,
+          "wrong": 0,
+          "full_correct": false,
+          "nearest_correct": 8,
+          "nearest_issued": 8
+        },
+        "heater": {
+          "issued": 3,
+          "correct": 3,
+          "wrong": 0,
+          "full_correct": false,
+          "nearest_correct": 8,
+          "nearest_issued": 8
+        }
+      }
+    },
+    {
+      "held_board": 4,
+      "train": [
+        1,
+        5
+      ],
+      "cal": [
+        2,
+        3
+      ],
+      "threshold": 0.30194025313644707,
+      "true_map_covered": false,
+      "feasible_count": 0,
+      "tasks": {
+        "pin": {
+          "issued": 0,
+          "correct": 0,
+          "wrong": 0,
+          "full_correct": false,
+          "nearest_correct": 8,
+          "nearest_issued": 8
+        },
+        "model": {
+          "issued": 0,
+          "correct": 0,
+          "wrong": 0,
+          "full_correct": false,
+          "nearest_correct": 8,
+          "nearest_issued": 8
+        },
+        "heater": {
+          "issued": 0,
+          "correct": 0,
+          "wrong": 0,
+          "full_correct": false,
+          "nearest_correct": 8,
+          "nearest_issued": 8
+        }
+      }
+    },
+    {
+      "held_board": 4,
+      "train": [
+        2,
+        3
+      ],
+      "cal": [
+        1,
+        5
+      ],
+      "threshold": 0.4507057071957823,
+      "true_map_covered": true,
+      "feasible_count": 156,
+      "tasks": {
+        "pin": {
+          "issued": 2,
+          "correct": 2,
+          "wrong": 0,
+          "full_correct": false,
+          "nearest_correct": 8,
+          "nearest_issued": 8
+        },
+        "model": {
+          "issued": 2,
+          "correct": 2,
+          "wrong": 0,
+          "full_correct": false,
+          "nearest_correct": 8,
+          "nearest_issued": 8
+        },
+        "heater": {
+          "issued": 3,
+          "correct": 3,
+          "wrong": 0,
+          "full_correct": false,
+          "nearest_correct": 8,
+          "nearest_issued": 8
+        }
+      }
+    },
+    {
+      "held_board": 4,
+      "train": [
+        2,
+        5
+      ],
+      "cal": [
+        1,
+        3
+      ],
+      "threshold": 0.5177981979368755,
+      "true_map_covered": true,
+      "feasible_count": 316,
+      "tasks": {
+        "pin": {
+          "issued": 1,
+          "correct": 1,
+          "wrong": 0,
+          "full_correct": false,
+          "nearest_correct": 8,
+          "nearest_issued": 8
+        },
+        "model": {
+          "issued": 1,
+          "correct": 1,
+          "wrong": 0,
+          "full_correct": false,
+          "nearest_correct": 8,
+          "nearest_issued": 8
+        },
+        "heater": {
+          "issued": 2,
+          "correct": 2,
+          "wrong": 0,
+          "full_correct": false,
+          "nearest_correct": 8,
+          "nearest_issued": 8
+        }
+      }
+    },
+    {
+      "held_board": 4,
+      "train": [
+        3,
+        5
+      ],
+      "cal": [
+        1,
+        2
+      ],
+      "threshold": 0.5247515409840798,
+      "true_map_covered": true,
+      "feasible_count": 316,
+      "tasks": {
+        "pin": {
+          "issued": 1,
+          "correct": 1,
+          "wrong": 0,
+          "full_correct": false,
+          "nearest_correct": 8,
+          "nearest_issued": 8
+        },
+        "model": {
+          "issued": 1,
+          "correct": 1,
+          "wrong": 0,
+          "full_correct": false,
+          "nearest_correct": 8,
+          "nearest_issued": 8
+        },
+        "heater": {
+          "issued": 2,
+          "correct": 2,
+          "wrong": 0,
+          "full_correct": false,
+          "nearest_correct": 8,
+          "nearest_issued": 8
+        }
+      }
+    },
+    {
+      "held_board": 5,
+      "train": [
+        1,
+        2
+      ],
+      "cal": [
+        3,
+        4
+      ],
+      "threshold": 0.3530445547231619,
+      "true_map_covered": false,
+      "feasible_count": 0,
+      "tasks": {
+        "pin": {
+          "issued": 0,
+          "correct": 0,
+          "wrong": 0,
+          "full_correct": false,
+          "nearest_correct": 8,
+          "nearest_issued": 8
+        },
+        "model": {
+          "issued": 0,
+          "correct": 0,
+          "wrong": 0,
+          "full_correct": false,
+          "nearest_correct": 8,
+          "nearest_issued": 8
+        },
+        "heater": {
+          "issued": 0,
+          "correct": 0,
+          "wrong": 0,
+          "full_correct": false,
+          "nearest_correct": 8,
+          "nearest_issued": 8
+        }
+      }
+    },
+    {
+      "held_board": 5,
+      "train": [
+        1,
+        3
+      ],
+      "cal": [
+        2,
+        4
+      ],
+      "threshold": 0.3197926510845603,
+      "true_map_covered": false,
+      "feasible_count": 0,
+      "tasks": {
+        "pin": {
+          "issued": 0,
+          "correct": 0,
+          "wrong": 0,
+          "full_correct": false,
+          "nearest_correct": 8,
+          "nearest_issued": 8
+        },
+        "model": {
+          "issued": 0,
+          "correct": 0,
+          "wrong": 0,
+          "full_correct": false,
+          "nearest_correct": 8,
+          "nearest_issued": 8
+        },
+        "heater": {
+          "issued": 0,
+          "correct": 0,
+          "wrong": 0,
+          "full_correct": false,
+          "nearest_correct": 8,
+          "nearest_issued": 8
+        }
+      }
+    },
+    {
+      "held_board": 5,
+      "train": [
+        1,
+        4
+      ],
+      "cal": [
+        2,
+        3
+      ],
+      "threshold": 0.20485149665339236,
+      "true_map_covered": false,
+      "feasible_count": 0,
+      "tasks": {
+        "pin": {
+          "issued": 0,
+          "correct": 0,
+          "wrong": 0,
+          "full_correct": false,
+          "nearest_correct": 8,
+          "nearest_issued": 8
+        },
+        "model": {
+          "issued": 0,
+          "correct": 0,
+          "wrong": 0,
+          "full_correct": false,
+          "nearest_correct": 8,
+          "nearest_issued": 8
+        },
+        "heater": {
+          "issued": 0,
+          "correct": 0,
+          "wrong": 0,
+          "full_correct": false,
+          "nearest_correct": 8,
+          "nearest_issued": 8
+        }
+      }
+    },
+    {
+      "held_board": 5,
+      "train": [
+        2,
+        3
+      ],
+      "cal": [
+        1,
+        4
+      ],
+      "threshold": 0.4229538281545849,
+      "true_map_covered": false,
+      "feasible_count": 0,
+      "tasks": {
+        "pin": {
+          "issued": 0,
+          "correct": 0,
+          "wrong": 0,
+          "full_correct": false,
+          "nearest_correct": 8,
+          "nearest_issued": 8
+        },
+        "model": {
+          "issued": 0,
+          "correct": 0,
+          "wrong": 0,
+          "full_correct": false,
+          "nearest_correct": 8,
+          "nearest_issued": 8
+        },
+        "heater": {
+          "issued": 0,
+          "correct": 0,
+          "wrong": 0,
+          "full_correct": false,
+          "nearest_correct": 8,
+          "nearest_issued": 8
+        }
+      }
+    },
+    {
+      "held_board": 5,
+      "train": [
+        2,
+        4
+      ],
+      "cal": [
+        1,
+        3
+      ],
+      "threshold": 0.4381037618598697,
+      "true_map_covered": false,
+      "feasible_count": 0,
+      "tasks": {
+        "pin": {
+          "issued": 0,
+          "correct": 0,
+          "wrong": 0,
+          "full_correct": false,
+          "nearest_correct": 8,
+          "nearest_issued": 8
+        },
+        "model": {
+          "issued": 0,
+          "correct": 0,
+          "wrong": 0,
+          "full_correct": false,
+          "nearest_correct": 8,
+          "nearest_issued": 8
+        },
+        "heater": {
+          "issued": 0,
+          "correct": 0,
+          "wrong": 0,
+          "full_correct": false,
+          "nearest_correct": 8,
+          "nearest_issued": 8
+        }
+      }
+    },
+    {
+      "held_board": 5,
+      "train": [
+        3,
+        4
+      ],
+      "cal": [
+        1,
+        2
+      ],
+      "threshold": 0.44396376564410794,
+      "true_map_covered": false,
+      "feasible_count": 0,
+      "tasks": {
+        "pin": {
+          "issued": 0,
+          "correct": 0,
+          "wrong": 0,
+          "full_correct": false,
+          "nearest_correct": 8,
+          "nearest_issued": 8
+        },
+        "model": {
+          "issued": 0,
+          "correct": 0,
+          "wrong": 0,
+          "full_correct": false,
+          "nearest_correct": 8,
+          "nearest_issued": 8
+        },
+        "heater": {
+          "issued": 0,
+          "correct": 0,
+          "wrong": 0,
+          "full_correct": false,
+          "nearest_correct": 8,
+          "nearest_issued": 8
+        }
+      }
+    }
+  ],
+  "limitations": [
+    "Exploratory reuse of the previously analyzed five boards; 30 overlapping splits, not 30 independent devices.",
+    "Each split trains on two boards, calibrates on two different boards, and tests on the remaining board. All use known matched gas/concentration conditions.",
+    "With exchangeability of whole boards and frozen score, the maximum of two calibration scores gives only a 2/3 marginal coverage guarantee for one future board, not a hard bound or conditional-on-issuance guarantee. The five boards and protocol may violate exchangeability.",
+    "Type and heater voltage are separate documented labels; type alone is not functional or safety equivalence.",
+    "No physical commands, measured deployment cost, or independent held-out dataset."
+  ],
+  "archive_sha256": "e8801de3a98d3db2b48fccf0be4d681879a1441f5732ac6fbee1c48a05b49167"
+}
