@@ -20,6 +20,7 @@ jobs:
       - run: node tests/weighted_transfer.mjs
       - run: node tests/forest_packing.mjs
       - run: node tests/noisy_support.mjs
+      - run: node tests/reference_decoder.mjs
   lean:
     runs-on: ubuntu-latest
     steps:
@@ -382,6 +383,7 @@ jobs:
       - run: node tests/weighted_transfer.mjs
       - run: node tests/forest_packing.mjs
       - run: node tests/noisy_support.mjs
+      - run: node tests/reference_decoder.mjs
       - name: Install pinned Lean
         run: |
           curl -fsSL https://raw.githubusercontent.com/leanprover/elan/master/elan-init.sh -o /tmp/elan-init.sh
