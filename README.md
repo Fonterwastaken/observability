@@ -32,6 +32,10 @@ Research program for automatic, evidence-backed discovery and transfer of physic
 - **[R38–R40 — sparse fleet grounding with unknown absolute reference](research/R38-R40-fleet-grounding.md)**
 - [R39B — general fixed anchor design](research/R39B-general-fleet-design.md)
 - [Finite-group reference engine](src/fleet-grounding.mjs) · [fixed-design optimizer](src/fleet-design.mjs) · [Lean lemmas](lean/Fleet.lean)
+- **[Fleet grounding manuscript v0.2](research/MANUSCRIPT-R40.md)**
+- [R41A — general finite adaptive oracle](research/R41A-adaptive-fleet-oracle.md) · [implementation](src/fleet-adaptive.mjs)
+- [R41B — executed raw-signal falsification](research/R41B-real-signal-falsification.md)
+- [R42–R45 — release gates](research/R42-R45-release-gates.md)
 - [Prior art and novelty ledger](research/PRIOR_ART.md)
 - [Roadmap and publication gates](research/ROADMAP.md)
 - [Lean core](lean/PCT.lean): mixed-belief equivalence and core compiled in an exact-source snapshot ([run 49982141645](https://github.com/Fonterwastaken/observability/actions/runs/49982141645)); canonical exact REST validation succeeds; see the verified run below.
@@ -57,6 +61,7 @@ node tests/semantic_symmetry.mjs
 node tests/calibration_rank.mjs
 node tests/fleet_grounding.mjs
 node tests/fleet_design.mjs
+node tests/fleet_adaptive.mjs
 ```
 All listed check functions executed without assertion failures in the original research environment. Canonical exact-commit REST validation retrieves and verifies the requested commit's Git blobs and executes all tests and six Lean files. [Green run 50099373090](https://github.com/Fonterwastaken/observability/actions/runs/50099373090/job/154466600033) validated commit 858d671. The binary-star integer-cost lower bound is checked end to end; upper cost algebra also compiles. Full multivalued upper policy, real costs and executable refinement remain open. Redundant ordinary checkout jobs were removed after repeated remote-SHA failures, not repaired. See roadmap for the remaining proof/novelty/hardware obligations.
 
@@ -64,3 +69,6 @@ The central object is the set of contracts valid for every model still consisten
 
 ## Build the paper
 With a standard LaTeX installation: `cd paper && pdflatex R29B.tex && pdflatex R29B.tex`. Review draft v0.3 is not submitted; author metadata and license require confirmation.
+
+## Empirical status
+The official UCI Twin Gas Sensor Arrays benchmark was executed twice. Neither representation uniquely recovered a full channel map in any of 40 correlated folds; coverage of the true map was 30/40. The exploratory exposure descriptor recovered 13 correct partial channel singletons out of 320 tasks. These results do not validate the assumed comparison model. See R41B for complete records and limitations.
