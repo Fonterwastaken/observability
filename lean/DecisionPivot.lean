@@ -165,4 +165,111 @@ theorem adversarial_pivot_path {I : Type} [DecidableEq I]
 
 #print axioms adversarial_pivot_path
 
+
+def truthfulRun {I : Type} [DecidableEq I] :
+    Tree I → Counts I → Counts I × Option I
+  | .leaf a, s => (s,a)
+  | .ask q no _, s => truthfulRun no (advance s q false)
+
+theorem truthful_valid {I : Type} [DecidableEq I] (b : Nat)
+    (t : Tree I) (s : Counts I) (hc : Correct b t s) :
+    LeafCorrect b (truthfulRun t s).1 (truthfulRun t s).2 := by
+  induction t generalizing s with
+  | leaf a => exact hc
+  | ask q no yes ihNo ihYes =>
+    exact ihNo (advance s q false) hc.1
+
+theorem truthful_preserves {I : Type} [DecidableEq I]
+    (t : Tree I) (s : Counts I) :
+    (truthfulRun t s).1.errors=s.errors ∧
+    (∀ j, (truthfulRun t s).1.ones j=s.ones j) := by
+  induction t generalizing s with
+  | leaf a => exact ⟨rfl,fun _ => rfl⟩
+  | ask q no yes ihNo ihYes =>
+    exact ihNo (advance s q false)
+
+theorem truthful_requires_queries {I : Type} [DecidableEq I] (b : Nat)
+    (t : Tree I) (s : Counts I) (hc : Correct b t s)
+    (he : s.errors=0) (ho : ∀ j,s.ones j=0) (i : I) :
+    b < (truthfulRun t s).1.zeros i := by
+  have hp := truthful_preserves t s
+  have hC := truthful_valid b t s hc
+  have hE := hp.1.trans he
+  have hO := (hp.2 i).trans (ho i)
+  have hnone := hC.1 (by omega)
+  by_cases h : (truthfulRun t s).1.zeros i ≤ b
+  · have hh : (truthfulRun t s).1.errors-(truthfulRun t s).1.ones i+
+          (truthfulRun t s).1.zeros i ≤ b := by rw [hE,hO]; omega
+    have hs := hC.2 i hh
+    rw [hnone] at hs
+    cases hs
+  · omega
+
+inductive TruthReach {I : Type} [DecidableEq I] :
+    Tree I → Counts I → Tree I → Counts I → Prop where
+  | refl (t : Tree I) (s : Counts I) : TruthReach t s t s
+  | step {q : I} {no yes u : Tree I} {s v : Counts I}
+      (rest : TruthReach no (advance s q false) u v) :
+      TruthReach (.ask q no yes) s u v
+
+theorem reach_correct {I : Type} [DecidableEq I] {t u : Tree I} {s v : Counts I}
+    (b : Nat) (p : TruthReach t s u v) (hc : Correct b t s) :
+    Correct b u v := by
+  induction p with
+  | refl => exact hc
+  | step rest ih => exact ih hc.1
+
+theorem reach_preserves {I : Type} [DecidableEq I] {t u : Tree I} {s v : Counts I}
+    (p : TruthReach t s u v) :
+    v.errors=s.errors ∧ (∀ j, v.ones j=s.ones j) := by
+  induction p with
+  | refl => exact ⟨rfl,fun _ => rfl⟩
+  | step rest ih => exact ih
+
+theorem truthful_pivot_prefix {I : Type} [DecidableEq I] (i : I) (b : Nat)
+    (t : Tree I) (s : Counts I)
+    (hstart : s.zeros i ≤ b)
+    (hend : b < (truthfulRun t s).1.zeros i) :
+    ∃ (no yes : Tree I) (v : Counts I),
+      TruthReach t s (.ask i no yes) v ∧ v.zeros i=b := by
+  induction t generalizing s with
+  | leaf a =>
+    change b < s.zeros i at hend
+    omega
+  | ask q no yes ihNo ihYes =>
+    by_cases h : q=i ∧ s.zeros i=b
+    · obtain ⟨rfl,hz⟩ := h
+      exact ⟨no,yes,s,TruthReach.refl _ _,hz⟩
+    · have hnext : (advance s q false).zeros i ≤ b := by
+        by_cases hq : q=i
+        · have hz : s.zeros i ≠ b := fun he => h ⟨hq,he⟩
+          simp [advance,inc,hq]
+          omega
+        · have hh : i≠q := Ne.symm hq
+          simpa [advance,inc,hh] using hstart
+      have hlast : b < (truthfulRun no (advance s q false)).1.zeros i := hend
+      obtain ⟨a,c,v,hr,hz⟩ := ihNo (advance s q false) hnext hlast
+      exact ⟨a,c,v,TruthReach.step hr,hz⟩
+
+-- The pivot prefix is obtained from the actual correct decision tree,
+-- not supplied as an assumed numerical cost inequality.
+theorem root_pivot_exists {I : Type} [DecidableEq I] (i : I) (b : Nat)
+    (t : Tree I) (s : Counts I) (hc : Correct b t s)
+    (he : s.errors=0) (ho : ∀ j,s.ones j=0) (hz : s.zeros i=0) :
+    ∃ (no yes : Tree I) (v : Counts I),
+      TruthReach t s (.ask i no yes) v ∧ v.zeros i=b ∧
+      let f := (pivotRun i b (.ask i no yes) v).1
+      f.errors=b ∧ 2*b+1 ≤ f.zeros i+f.ones i ∧
+        (∀ j, j≠i → 1 ≤ f.zeros j) ∧
+        (∀ j,v.zeros j ≤ f.zeros j) := by
+  have hlast := truthful_requires_queries b t s hc he ho i
+  obtain ⟨no,yes,v,hr,hvz⟩ := truthful_pivot_prefix i b t s (by omega) hlast
+  have hpres := reach_preserves hr
+  have hvC := reach_correct b hr hc
+  have hvE := hpres.1.trans he
+  have hvO : ∀ j,v.ones j=0 := fun j => (hpres.2 j).trans (ho j)
+  exact ⟨no,yes,v,hr,hvz,adversarial_pivot_path i b _ v hvC hvE hvO hvz⟩
+
+#print axioms root_pivot_exists
+
 end PCT.Decision
