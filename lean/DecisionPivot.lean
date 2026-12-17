@@ -272,4 +272,114 @@ theorem root_pivot_exists {I : Type} [DecidableEq I] (i : I) (b : Nat)
 
 #print axioms root_pivot_exists
 
+
+def Completed {I : Type} (b : Nat) (s : Counts I) (xs : List I) : Prop :=
+  ∀ j, j ∈ xs → b < s.zeros j
+
+-- On a truthful path, find the last coordinate of any designated subset
+-- to reach the certification threshold. This avoids assuming a completion order.
+theorem last_threshold_prefix {I : Type} [DecidableEq I] (xs : List I) (b : Nat)
+    (t : Tree I) (s : Counts I)
+    (hstart : ¬ Completed b s xs)
+    (hend : Completed b (truthfulRun t s).1 xs) :
+    ∃ (q : I) (no yes : Tree I) (v : Counts I),
+      q ∈ xs ∧ TruthReach t s (.ask q no yes) v ∧ v.zeros q=b ∧
+        (∀ j, j ∈ xs → j≠q → b < v.zeros j) := by
+  classical
+  induction t generalizing s with
+  | leaf a => exact False.elim (hstart hend)
+  | ask q no yes ihNo ihYes =>
+    by_cases hnext : Completed b (advance s q false) xs
+    · have hex : ∃ j, j∈xs ∧ s.zeros j ≤ b := by
+        apply Classical.byContradiction
+        intro hn
+        apply hstart
+        intro j hj
+        by_cases h : s.zeros j ≤ b
+        · exact False.elim (hn ⟨j,hj,h⟩)
+        · omega
+      obtain ⟨j,hj,hz⟩ := hex
+      have hEq : j=q := by
+        by_cases he : j=q
+        · exact he
+        · have hh := hnext j hj
+          simp [advance,inc,he] at hh
+          omega
+      subst j
+      have hh := hnext q hj
+      simp [advance,inc] at hh
+      refine ⟨q,no,yes,s,hj,TruthReach.refl _ _,by omega,?_⟩
+      intro j hj hne
+      have h := hnext j hj
+      simpa [advance,inc,hne] using h
+    · have hlast : Completed b (truthfulRun no (advance s q false)).1 xs := hend
+      obtain ⟨p,a,c,v,hp,hr,hz,hh⟩ := ihNo (advance s q false) hnext hlast
+      exact ⟨p,a,c,v,hp,TruthReach.step hr,hz,hh⟩
+
+-- A cost bound on all admissible center paths. In the zero initial state
+-- the errors count exactly the false reports on the center.
+def CenterBound {I : Type} [DecidableEq I] (b : Nat)
+    (cost : Counts I → Nat) (limit : Nat) : Tree I → Counts I → Prop
+  | .leaf _, s => s.errors ≤ b → cost s ≤ limit
+  | .ask q no yes, s =>
+      CenterBound b cost limit no (advance s q false) ∧
+      CenterBound b cost limit yes (advance s q true)
+
+theorem reach_bound {I : Type} [DecidableEq I] {t u : Tree I} {s v : Counts I}
+    (b : Nat) (cost : Counts I → Nat) (limit : Nat)
+    (p : TruthReach t s u v) (hc : CenterBound b cost limit t s) :
+    CenterBound b cost limit u v := by
+  induction p with
+  | refl => exact hc
+  | step rest ih => exact ih hc.1
+
+theorem pivot_run_bound {I : Type} [DecidableEq I] (i : I) (b : Nat)
+    (cost : Counts I → Nat) (limit : Nat) (t : Tree I) (s : Counts I)
+    (hc : CenterBound b cost limit t s) :
+    (pivotRun i b t s).1.errors ≤ b → cost (pivotRun i b t s).1 ≤ limit := by
+  induction t generalizing s with
+  | leaf a => exact hc
+  | ask q no yes ihNo ihYes =>
+    by_cases h : q=i ∧ s.errors<b
+    · simpa [pivotRun,h] using ihYes (advance s q true) hc.2
+    · simpa [pivotRun,h] using ihNo (advance s q false) hc.1
+
+-- The cost bound is now applied to an actual adversarial execution
+-- of the decision tree, not to an assumed list of pivot inequalities.
+theorem subset_pivot_counts {I : Type} [DecidableEq I] (xs : List I) (b : Nat)
+    (t : Tree I) (s : Counts I) (cost : Counts I → Nat) (limit : Nat)
+    (hc : Correct b t s) (hbound : CenterBound b cost limit t s)
+    (he : s.errors=0) (ho : ∀ j,s.ones j=0) (hz : ∀ j,s.zeros j=0)
+    (hne : ∃ j,j∈xs) :
+    ∃ q, q∈xs ∧ ∃ f : Counts I, cost f ≤ limit ∧
+      2*b+1 ≤ f.zeros q+f.ones q ∧
+      (∀ j,j∈xs → j≠q → b+1 ≤ f.zeros j) ∧
+      (∀ j,j≠q → 1 ≤ f.zeros j) := by
+  have hstart : ¬ Completed b s xs := by
+    intro h
+    obtain ⟨j,hj⟩ := hne
+    have hh := h j hj
+    rw [hz] at hh
+    omega
+  have hend : Completed b (truthfulRun t s).1 xs :=
+    fun j _ => truthful_requires_queries b t s hc he ho j
+  obtain ⟨q,no,yes,v,hq,hr,hvz,hprior⟩ :=
+    last_threshold_prefix xs b t s hstart hend
+  have hp := reach_preserves hr
+  have hvC := reach_correct b hr hc
+  have hvE := hp.1.trans he
+  have hvO : ∀ j,v.ones j=0 := fun j => (hp.2 j).trans (ho j)
+  have hvB := reach_bound b cost limit hr hbound
+  let f := (pivotRun q b (.ask q no yes) v).1
+  have hF := adversarial_pivot_path q b (.ask q no yes) v hvC hvE hvO hvz
+  have hfE : f.errors=b := hF.1
+  have hfB : cost f ≤ limit := pivot_run_bound q b cost limit _ v hvB (by omega)
+  refine ⟨q,hq,f,hfB,hF.2.1,?_,hF.2.2.1⟩
+  intro j hj hne
+  have hh := hprior j hj hne
+  have hm : v.zeros j ≤ f.zeros j := hF.2.2.2 j
+  omega
+
+#print axioms subset_pivot_counts
+
 end PCT.Decision
