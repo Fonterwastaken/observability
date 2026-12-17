@@ -18,10 +18,19 @@ jobs:
           python3 - <<'PY'
           import base64, hashlib, json, os, urllib.request
           repo,sha=os.environ["GITHUB_REPOSITORY"],os.environ["GITHUB_SHA"]
-          req=urllib.request.Request("https://api.github.com/repos/"+repo+"/contents/benchmarks/twin_gas_mapping.py?ref="+sha,headers={"Authorization":"Bearer "+os.environ["GH_TOKEN"],"User-Agent":"observability-benchmark","Accept":"application/vnd.github+json"})
-          with urllib.request.urlopen(req) as f: r=json.load(f)
+          def get(path):
+              req=urllib.request.Request("https://api.github.com/repos/"+repo+path,headers={"Authorization":"Bearer "+os.environ["GH_TOKEN"],"User-Agent":"observability-benchmark","Accept":"application/vnd.github+json"})
+              with urllib.request.urlopen(req) as f: return json.load(f)
+          commit=get("/git/commits/"+sha)
+          assert commit["sha"]==sha
+          tree=get("/git/trees/"+commit["tree"]["sha"]+"?recursive=1")
+          assert not tree["truncated"] and tree["sha"]==commit["tree"]["sha"]
+          entry=next(e for e in tree["tree"] if e["path"]=="benchmarks/twin_gas_mapping.py")
+          r=get("/git/blobs/"+entry["sha"])
+          assert r["sha"]==entry["sha"] and r["encoding"]=="base64"
           raw=base64.b64decode(r["content"])
-          assert hashlib.sha1(("blob "+str(len(raw))+"\0").encode()+raw).hexdigest()==r["sha"]
+          alg={40:"sha1",64:"sha256"}[r["sha"].__len__()]
+          assert hashlib.new(alg,("blob "+str(len(raw))+"\0").encode()+raw).hexdigest()==r["sha"]
           open("twin_gas_mapping.py","wb").write(raw)
           print("Verified benchmark source",sha,r["sha"])
           PY
