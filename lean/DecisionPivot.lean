@@ -389,13 +389,19 @@ def sumCost {I : Type} (price : I → Nat) (xs : List I) : Nat :=
 def paid {I : Type} (price : I → Nat) (xs : List I) (s : Counts I) : Nat :=
   (xs.map (fun j => (s.zeros j+s.ones j)*price j)).sum
 
+theorem sum_append_nat (xs ys : List Nat) :
+    (xs++ys).sum=xs.sum+ys.sum := by
+  induction xs with
+  | nil => simp
+  | cons x xs ih => simp [List.sum_cons,ih,Nat.add_assoc]
+
 theorem sumCost_append {I : Type} (price : I → Nat) (xs ys : List I) :
     sumCost price (xs++ys)=sumCost price xs+sumCost price ys := by
-  simp [sumCost,List.map_append,List.sum_append]
+  simp [sumCost,List.map_append,sum_append_nat]
 
 theorem paid_append {I : Type} (price : I → Nat) (xs ys : List I) (s : Counts I) :
     paid price (xs++ys) s=paid price xs s+paid price ys s := by
-  simp [paid,List.map_append,List.sum_append]
+  simp [paid,List.map_append,sum_append_nat]
 
 theorem paid_scaled {I : Type} (price : I → Nat) (xs : List I) (s : Counts I) (n : Nat)
     (h : ∀ j,j∈xs → n≤s.zeros j+s.ones j) :
@@ -424,7 +430,7 @@ theorem paid_extra {I : Type} [DecidableEq I] (price : I → Nat)
       have hh := Nat.mul_le_mul_right (price q) hbig
       have hr := paid_scaled price xs s n ht
       simp only [Nat.add_mul] at hh
-      simp only [sumCost,paid,List.map_cons,List.sum_cons,Nat.mul_add]
+      simp only [sumCost,paid,List.map_cons,List.sum_cons,Nat.mul_add,Nat.add_mul]
       change n*(xs.map price).sum ≤
         (xs.map (fun j => (s.zeros j+s.ones j)*price j)).sum at hr
       omega
@@ -481,8 +487,10 @@ theorem weighted_split_lower {I : Type} [DecidableEq I] (price : I → Nat)
   have happ : earlier++i::later=top++later := by simp [top,List.append_assoc]
   rw [happ,paid_append] at hf
   have hs : sumCost price top=sumCost price earlier+price i := by
-    simp [top,sumCost,List.map_append,List.sum_append]
+    simp [top,sumCost,List.map_append,sum_append_nat]
   rw [hs] at htop
+  have htwo : 2*b=b+b := by omega
+  rw [htwo]
   simp only [Nat.mul_add,Nat.add_mul,Nat.one_mul] at htop htail ⊢
   omega
 
