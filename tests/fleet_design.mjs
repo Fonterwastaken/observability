@@ -1,0 +1,12 @@
+import {fixedAnchorDesign} from "../src/fleet-design.mjs";
+function assert(x,m){if(!x)throw Error(m)}
+function cyclic(q){return {mul:Array.from({length:q},(_,a)=>Array.from({length:q},(_,b)=>(a+b)%q)),action:Array.from({length:q},(_,a)=>Array.from({length:q},(_,i)=>(a+i)%q))}}
+function symmetric3(){const P=[[0,1,2],[0,2,1],[1,0,2],[1,2,0],[2,0,1],[2,1,0]];return {action:P,mul:P.map(a=>P.map(b=>P.findIndex(p=>p.every((v,i)=>v===a[b[i]]))))}}
+function worlds(group,C,k){const q=group.mul.length,seen=new Map();function go(s,w){if(w>k)return;if(s.length===C.length){for(let g=0;g<q;g++){const h=s.map(x=>group.mul[g][x]);seen.set(h.join(","),h)}return}for(let a=0;a<q;a++)go([...s,a],w+C[s.length].weights[a])}go([],0);return [...seen.values()]}
+function brute(H,C){let best=Infinity;const A=C.map((c,i)=>c.cost!==null?i:-1).filter(i=>i>=0),T=C.map((c,i)=>c.target?i:-1).filter(i=>i>=0);
+for(let m=0;m<2**A.length;m++){const J=A.filter((_,i)=>m&(1<<i)),cost=J.reduce((s,i)=>s+C[i].cost,0);if(cost>=best)continue;const sig=new Map();let ok=true;for(const h of H){const a=J.map(i=>h[i]).join(","),t=T.map(i=>h[i]).join(",");if(sig.has(a)&&sig.get(a)!==t){ok=false;break}sig.set(a,t)}if(ok)best=cost}return best}
+function run(){let seed=20261217;const rand=n=>{seed^=seed<<13;seed^=seed>>>17;seed^=seed<<5;return(seed>>>0)%n};let cases=0,inconsistent=0,unidentifiable=0,designed=0,multiple=0,nonabelian=0;
+for(const group of [cyclic(2),cyclic(3),symmetric3()]){const q=group.mul.length;for(let i=0;i<240;i++){const C=Array.from({length:1+rand(q===6?4:6)},()=>({weights:Array.from({length:q},()=>rand(5)),target:rand(3)!==0,cost:rand(4)?1+rand(9):null})),k=rand(12);const H=worlds(group,C,k),r=fixedAnchorDesign({group,components:C,k});cases++;nonabelian+=q===6;if(!H.length){assert(r.status==="inconsistent","empty");inconsistent++;continue}const B=k-C.reduce((s,c)=>s+Math.min(...c.weights),0);multiple+=C.filter(c=>c.weights.filter(w=>w-Math.min(...c.weights)<=B).length>1).length>1;
+const opt=brute(H,C);if(opt===Infinity){assert(r.status==="unidentifiable","impossible");unidentifiable++}else{assert(r.status==="designed"&&r.cost===opt,"exact fixed cost");designed++}}}
+const example={group:cyclic(2),k:1,components:[{weights:[0,3],target:true,cost:null},...Array.from({length:3},()=>({weights:[0,1],target:false,cost:1}))]};const r=fixedAnchorDesign(example);assert(r.status==="designed"&&r.cost===3,"no known anchor example");return {cases,inconsistent,unidentifiable,designed,multiple,nonabelian}}
+console.log(JSON.stringify(run(),null,2));
