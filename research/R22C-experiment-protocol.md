@@ -1,0 +1,17 @@
+# R22C — Preregistered validation plan (draft; not executed)
+
+Purpose: falsify or support applicability of the R22A model, not demonstrate autonomous control by default. No hardware experiments have been performed. Select three low-voltage laboratory fixture families after qualified review: a small instrumented pump loop, a fan/airflow fixture, and a motor/encoder fixture. These are candidate families, not existing equipment or partners. Never connect experimental equipment to mains or safety-critical machinery, bypass interlocks, or infer actuation access from passive signatures. Qualified operators approve the setup, limits and procedures. Read-only data first.
+
+## Gate A: validate the semantics before using the theorem
+For each fixture define component residuals, units, trusted reference, target task and minimum relevant change Delta. Predefine measurement channels and whether they actually produce an independently obtainable difference x_v-x_u. A difference computed from two already acquired direct readings costs both readings and cannot be counted as one cheap sensor. Check channel calibration, repeatability, drift, environment dependence and conservative error bounds; observed maxima alone do not prove a hard bound. Check tree diameter and anchor radius margins. Treat k as a justified physical/operational constraint, not an estimated classifier confidence. If no independently validated hard bounds are available, report empirical performance only.
+
+## Gate B: held-out tests
+Freeze channel graph, calibration, thresholds and reference before testing. Split by device or operating regime, not randomly by adjacent frames. Use independently established ground truth. Include no-change, each single change, simultaneous changes up to k, changes beyond k, noise near/over margins, reference drift, missing channels, correlated faults, sensor failures and unseen models. A hidden violation may not be detectable; test this explicitly. Do not equate absence of reported inconsistency with correct model coverage.
+
+## Gate C: comparison
+Compare direct measurement of all target coordinates, fixed nonadaptive relative schedule, exact small-instance DP, forest/one-extra policy, and relevant set-membership diagnosis. All use identical sensor access, costs and reference information. Record count of physical acquisitions, elapsed time, operator effort, setup cost, false identification rate, abstention, wrong API exposure (should be none in read-only prototype), confidence intervals for empirical rates, and violations of premises. Include channel procurement/calibration, reset and missing-data costs. Report every run and exclusion rule; no cherry-picking. Separate exact-model synthetic validation from empirical physical validation.
+
+Suggested minimum pilot: at least three device families, >=30 predeclared runs per family spanning nominal and off-model cases. These are design targets, not statistical power calculations or achieved results. Calculate appropriate sample sizes once empirical error and variability are known.
+
+## Stop/go
+Stop applying R22A if relative channel semantics, margin or sparsity cannot be justified. Pivot to general bounded-uncertainty diagnosis or abstain. A successful support inference does not identify a safe action or a semantic device function. A separately validated controller, precondition/termination/safety contract, permissions, and expert review are mandatory before exposing physical writes.
