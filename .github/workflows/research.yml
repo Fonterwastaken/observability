@@ -1,5 +1,5 @@
 name: research-checks
-on: [push, pull_request]
+on: [push, pull_request, workflow_dispatch]
 permissions:
   contents: read
 jobs:
@@ -7,12 +7,21 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
-      - run: node tests/check.mjs
+        with:
+          fetch-depth: 0
+      - run: test "$(git rev-parse HEAD)" = "$GITHUB_SHA"
       - run: python3 tests/r1_certificate_check.py
+      - run: node tests/check.mjs
+      - run: node tests/architecture_dynamic_api.mjs
+      - run: node tests/robust.mjs
+      - run: node tests/locality.mjs
   lean:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - run: test "$(git rev-parse HEAD)" = "$GITHUB_SHA"
       - name: Install pinned Lean
         run: |
           curl -fsSL https://raw.githubusercontent.com/leanprover/elan/master/elan-init.sh -o /tmp/elan-init.sh
