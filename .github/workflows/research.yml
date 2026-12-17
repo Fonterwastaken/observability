@@ -17,6 +17,7 @@ jobs:
       - run: node tests/locality.mjs
       - run: node tests/graph_transfer.mjs
       - run: node tests/group_transfer.mjs
+      - run: node tests/weighted_transfer.mjs
   lean:
     runs-on: ubuntu-latest
     steps:
@@ -375,6 +376,7 @@ jobs:
       - run: node tests/locality.mjs
       - run: node tests/graph_transfer.mjs
       - run: node tests/group_transfer.mjs
+      - run: node tests/weighted_transfer.mjs
       - name: Install pinned Lean
         run: |
           curl -fsSL https://raw.githubusercontent.com/leanprover/elan/master/elan-init.sh -o /tmp/elan-init.sh
