@@ -190,41 +190,40 @@ theorem sequential_bound (xs : List (Nat × Nat)) (b : Nat)
 -- Cost lower bound from the adversarial completion pivot.
 -- The preceding transcript argument supplies the baseline and pivot
 -- inequalities for any correct finite adaptive policy.
-theorem pivot_head_bound (b prefix c suffix cost : Nat)
-    (base : (b+1)*(prefix+c+suffix) ≤ cost)
-    (pivot : (b+1)*prefix+(2*b+1)*c+suffix ≤ cost) :
-    (b+1)*(prefix+c+suffix)+b*(c-suffix) ≤ cost := by
-  by_cases h : suffix ≤ c
+theorem pivot_head_bound (b priorCost c laterCost cost : Nat)
+    (base : (b+1)*(priorCost+c+laterCost) ≤ cost)
+    (pivot : (b+1)*priorCost+(2*b+1)*c+laterCost ≤ cost) :
+    (b+1)*(priorCost+c+laterCost)+b*(c-laterCost) ≤ cost := by
+  by_cases h : laterCost ≤ c
   · have hmul := congrArg (fun x : Nat => b*x) (Nat.sub_add_cancel h)
-    change b*((c-suffix)+suffix) = b*c at hmul
+    change b*((c-laterCost)+laterCost) = b*c at hmul
     have htwo : 2*b = b+b := by omega
     rw [htwo] at pivot
     simp only [Nat.mul_add, Nat.add_mul, Nat.one_mul] at hmul pivot ⊢
     omega
-  · have hz : c-suffix = 0 := by omega
+  · have hz : c-laterCost = 0 := by omega
     simpa [hz] using base
 
-def pivotCosts (b prefix : Nat) : List Nat → List Nat
+def pivotCosts (b priorCost : Nat) : List Nat → List Nat
   | [] => []
-  | c::cs => ((b+1)*prefix+(2*b+1)*c+cs.sum) ::
-      pivotCosts b (prefix+c) cs
+  | c::cs => ((b+1)*priorCost+(2*b+1)*c+cs.sum) ::
+      pivotCosts b (priorCost+c) cs
 
-theorem all_pivots_lower (cs : List Nat) (b prefix cost : Nat)
-    (base : (b+1)*(prefix+cs.sum) ≤ cost)
-    (pivots : ∀ q, q ∈ pivotCosts b prefix cs → q ≤ cost) :
-    (b+1)*(prefix+cs.sum)+b*premium cs ≤ cost := by
-  induction cs generalizing prefix with
+theorem all_pivots_lower (cs : List Nat) (b priorCost cost : Nat)
+    (base : (b+1)*(priorCost+cs.sum) ≤ cost)
+    (pivots : ∀ q, q ∈ pivotCosts b priorCost cs → q ≤ cost) :
+    (b+1)*(priorCost+cs.sum)+b*premium cs ≤ cost := by
+  induction cs generalizing priorCost with
   | nil => simpa [premium] using base
   | cons c cs ih =>
-    have hp : (b+1)*prefix+(2*b+1)*c+cs.sum ≤ cost :=
+    have hp : (b+1)*priorCost+(2*b+1)*c+cs.sum ≤ cost :=
       pivots _ (by simp [pivotCosts])
-    have hb : (b+1)*(prefix+c+cs.sum) ≤ cost := by
+    have hb : (b+1)*(priorCost+c+cs.sum) ≤ cost := by
       simpa [List.sum_cons, Nat.add_assoc] using base
-    have hh := pivot_head_bound b prefix c cs.sum cost hb hp
-    have ht := ih (prefix+c) hb (fun q hq => pivots q (by
+    have hh := pivot_head_bound b priorCost c cs.sum cost hb hp
+    have ht := ih (priorCost+c) hb (fun q hq => pivots q (by
       simp only [pivotCosts, List.mem_cons]
       exact Or.inr hq))
-    simp only [List.sum_cons] at ht
     simp only [premium, List.sum_cons]
     by_cases h : c-cs.sum ≤ premium cs
     · rw [Nat.max_eq_right h]
