@@ -26,12 +26,12 @@ theorem support_sum_ge_length (xs ys : List Bool) (hc : Cover xs ys) :
 
 -- If changing a block shift is possible, its minimum weight is a strict
 -- majority of the global minimum. Express the replacement weight without
--- truncated subtraction: total + alternate <= budget + local.
-theorem ambiguous_majority {total local alternate size budget : Nat}
+-- truncated subtraction: total + alternate <= budget + blockWeight.
+theorem ambiguous_majority {total blockWeight alternate size budget : Nat}
     (hsize : budget < size)
-    (hcover : size ≤ local + alternate)
-    (hpossible : total + alternate ≤ budget + local) :
-    total < 2 * local := by omega
+    (hcover : size ≤ blockWeight + alternate)
+    (hpossible : total + alternate ≤ budget + blockWeight) :
+    total < 2 * blockWeight := by omega
 
 -- At most one disjoint block can be ambiguous.
 theorem unique_ambiguous {I : Type} (w size : I → Nat)
