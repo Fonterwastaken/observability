@@ -1,5 +1,5 @@
 \documentclass[11pt,a4paper]{article}
-\usepackage[margin=27mm]{geometry}
+\usepackage[margin=25mm]{geometry}
 \usepackage{amsmath,amssymb,amsthm,booktabs,hyperref,microtype,needspace}
 \hypersetup{colorlinks=true,linkcolor=black,urlcolor=blue,citecolor=black,pdftitle={Exact minimax costs for weighted coordinate queries under adversarial errors}}
 \newtheorem{theorem}{Theorem}
@@ -11,7 +11,7 @@
 \newcommand{\OPT}{\operatorname{OPT}}
 \title{Exact minimax costs for weighted coordinate queries under a shared adversarial error budget}
 \author{Observability research project\\\small Author metadata pending confirmation}
-\date{17 December 2026 \quad\textbullet\quad Review draft v0.2}
+\date{17 December 2026 \quad\textbullet\quad Review draft v0.3}
 \begin{document}
 \maketitle
 \begin{abstract}
@@ -127,10 +127,10 @@ Exhaustive binary star-relation minimax checks & 10,341\\
 \end{center}
 The last suite enumerates every nonempty binary relation in dimensions one through three, retaining the 139 relations satisfying the star condition on their nonconstant coordinates. It enumerates cost vectors with entries $1,2,3$ and error budgets $0,1,2$. All equality checks passed. The same suite checks the general sequential upper bound on the other 134 relations, with 9,342 strict inequalities. Counts from different suites can overlap. These are deterministic mathematical tests, not independent samples of physical devices.
 
-The repository contains Lean 4 sources for the projection, ordering exchange, sequential upper cost and arithmetic lower bound. A separate binary-star decision-tree development derives the truthful threshold prefix and adversarial continuation from an arbitrary correct tree. These results compiled on Lean 4.19.0 (see repository verification ledger). Full integration of the weighted minimax proof and executable refinement are tracked separately; the handwritten proof above is self-contained. No verified implementation refinement is claimed. Source, exact test oracles and verification records: \url{https://github.com/Fonterwastaken/observability}.
+The repository contains Lean 4 sources for the projection, ordering exchange, sequential upper cost and arithmetic lower bound. The linked development \texttt{DecisionPivot.lean} and \texttt{Minimax.lean} derives the truthful threshold prefix, adversarial continuation, and weighted lower bound directly from a correct finite binary-star decision tree with natural-number costs. The theorem \texttt{weighted\_minimax\_lower} compiled on Lean 4.19.0, with only the standard axioms \texttt{propext}, \texttt{Classical.choice}, and \texttt{Quot.sound} in its audit. The exact-commit check is recorded in the repository (run 50099373090, commit \texttt{858d671}). The upper-bound cost algebra is formalized separately. A formal construction of the complete multivalued upper policy, the reduction of general label alphabets to the binary-star model, arbitrary real costs, and executable refinement remain outside the checked theorem; the handwritten proof above is self-contained. No verified implementation refinement is claimed. Source, exact test oracles and verification records: \url{https://github.com/Fonterwastaken/observability}.
 
 \section{Conclusion}
-The main result is an exact weighted minimax formula for a restricted coordinate-query model with a shared adversarial error budget. The star condition explains when a simple ordered strategy is optimal even for correlated feasible labels. Its physical interpretation is conditional on independently grounded measurements and a justified candidate class. Arbitrary semantic discovery remains impossible without separating evidence. The paper is a complete mathematical review draft, not a claim of confirmed priority or a deployed technology. Independent mathematical review, full formal integration, and empirical validation of physical applicability are outstanding.
+The main result is an exact weighted minimax formula for a restricted coordinate-query model with a shared adversarial error budget. The star condition explains when a simple ordered strategy is optimal even for correlated feasible labels. Its physical interpretation is conditional on independently grounded measurements and a justified candidate class. Arbitrary semantic discovery remains impossible without separating evidence. The paper is a complete mathematical review draft, not a claim of confirmed priority or a deployed technology. Independent mathematical review, formalization beyond the checked binary-star lower theorem and upper-cost algebra, and empirical validation of physical applicability are outstanding.
 
 \begin{thebibliography}{9}
 \bibitem{dhagat92} A. Dhagat, P. G\'acs, P. Winkler. On playing ``Twenty Questions'' with a liar. \emph{Proceedings of SODA} (1992), 16--22. Theorems 2 and 4. \url{https://www.cs.bu.edu/faculty/gacs/papers/liars.pdf}.
