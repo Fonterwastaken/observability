@@ -10,9 +10,12 @@ Research program for automatic, evidence-backed discovery and transfer of physic
 - [R2C — polynomial feasibility oracle and lazy architecture optimization](research/R2C-architecture-optimizer.md)
 - [R6B — robust safe discovery](research/R6B-robust-discovery.md)
 - [R7B — exact locality under factorization](research/R7B-transfer-locality.md)
+- [R19–R20 — exact relative-measurement transfer bounds](research/R19-R20-relative-transfer.md)
+- [R20B — weighted costs and incomplete anchor access](research/R20B-weighted-transfer.md)
+- [Transfer Lean lemmas](lean/Transfer.lean)
 - [Prior art and novelty ledger](research/PRIOR_ART.md)
 - [Roadmap and publication gates](research/ROADMAP.md)
-- [Lean core](lean/PCT.lean): mixed-belief equivalence and core compiled in an exact-source snapshot ([run 49982141645](https://github.com/Fonterwastaken/observability/actions/runs/49982141645)); full exact-commit CI gate remains open.
+- [Lean core](lean/PCT.lean): mixed-belief equivalence and core compiled in an exact-source snapshot ([run 49982141645](https://github.com/Fonterwastaken/observability/actions/runs/49982141645)); ordinary checkout remains blocked; [exact REST validation succeeded for commit 32df78d](https://github.com/Fonterwastaken/observability/actions/runs/49985517016/job/154076541907).
 
 ## Reproduce finite checks
 Requires Python 3 and Node.js; no third-party packages.
@@ -22,7 +25,10 @@ node tests/check.mjs
 node tests/architecture_dynamic_api.mjs
 node tests/robust.mjs
 node tests/locality.mjs
+node tests/graph_transfer.mjs
+node tests/group_transfer.mjs
+node tests/weighted_transfer.mjs
 ```
-All listed check functions executed without assertion failures in the original research environment. GitHub Actions checkout has failed before Lean execution; separate checkout-independent source snapshot compiled successfully. See the ledger. A successful finite check is not a formal proof or hardware validation.
+All listed check functions executed without assertion failures in the original research environment. Standard checkout has failed; the exact-commit REST validation path fetches and verifies each Git blob and executes tests and both Lean files. Separate source snapshot diagnostics are also available. See the ledger for the specific verified commit and remaining mathematical obligations. A successful finite check is not a formal proof or hardware validation.
 
 The central object is the set of contracts valid for every model still consistent with evidence. Research target: a genuinely new, tight experiment/information complexity result for safe capability discovery and transfer under restricted sensing and actuation. Baselines are not novelty claims. Every iteration must report proofs, counterexamples, executed checks, limitations and remaining gates.
