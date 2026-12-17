@@ -166,7 +166,7 @@ theorem support_weight_cover {V : Type} (C : List V) (x y : V → Int)
   | nil => simp [supportWeight]
   | cons v C ih =>
     have ht := ih (fun u hu => hc u (List.mem_cons_of_mem _ hu))
-    have hv := hc v (List.mem_cons_self _ _)
+    have hv := hc v (List.mem_cons_self)
     by_cases hx : x v = 0 <;> by_cases hy : y v = 0
     · exact False.elim (hv ⟨hx, hy⟩)
     · simp [supportWeight, List.filter_cons, hx, hy] at ht ⊢
