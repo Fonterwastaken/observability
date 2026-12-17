@@ -186,4 +186,66 @@ theorem sequential_bound (xs : List (Nat × Nat)) (b : Nat)
 #print axioms sort_premium_le
 #print axioms sequential_bound
 
+
+-- Cost lower bound from the adversarial completion pivot.
+-- The preceding transcript argument supplies the baseline and pivot
+-- inequalities for any correct finite adaptive policy.
+theorem pivot_head_bound (b prefix c suffix cost : Nat)
+    (base : (b+1)*(prefix+c+suffix) ≤ cost)
+    (pivot : (b+1)*prefix+(2*b+1)*c+suffix ≤ cost) :
+    (b+1)*(prefix+c+suffix)+b*(c-suffix) ≤ cost := by
+  by_cases h : suffix ≤ c
+  · have hmul := congrArg (fun x : Nat => b*x) (Nat.sub_add_cancel h)
+    change b*((c-suffix)+suffix) = b*c at hmul
+    have htwo : 2*b = b+b := by omega
+    rw [htwo] at pivot
+    simp only [Nat.mul_add, Nat.add_mul, Nat.one_mul] at hmul pivot ⊢
+    omega
+  · have hz : c-suffix = 0 := by omega
+    simpa [hz] using base
+
+def pivotCosts (b prefix : Nat) : List Nat → List Nat
+  | [] => []
+  | c::cs => ((b+1)*prefix+(2*b+1)*c+cs.sum) ::
+      pivotCosts b (prefix+c) cs
+
+theorem all_pivots_lower (cs : List Nat) (b prefix cost : Nat)
+    (base : (b+1)*(prefix+cs.sum) ≤ cost)
+    (pivots : ∀ q, q ∈ pivotCosts b prefix cs → q ≤ cost) :
+    (b+1)*(prefix+cs.sum)+b*premium cs ≤ cost := by
+  induction cs generalizing prefix with
+  | nil => simpa [premium] using base
+  | cons c cs ih =>
+    have hp : (b+1)*prefix+(2*b+1)*c+cs.sum ≤ cost :=
+      pivots _ (by simp [pivotCosts])
+    have hb : (b+1)*(prefix+c+cs.sum) ≤ cost := by
+      simpa [List.sum_cons, Nat.add_assoc] using base
+    have hh := pivot_head_bound b prefix c cs.sum cost hb hp
+    have ht := ih (prefix+c) hb (fun q hq => pivots q (by
+      simp only [pivotCosts, List.mem_cons]
+      exact Or.inr hq))
+    simp only [List.sum_cons] at ht
+    simp only [premium, List.sum_cons]
+    by_cases h : c-cs.sum ≤ premium cs
+    · rw [Nat.max_eq_right h]
+      simpa [Nat.add_assoc] using ht
+    · have h' : premium cs ≤ c-cs.sum := by omega
+      rw [Nat.max_eq_left h']
+      simpa [Nat.add_assoc] using hh
+
+theorem sorted_pivot_lower (cs : List Nat) (b cost : Nat)
+    (base : (b+1)*cs.sum ≤ cost)
+    (pivots : ∀ q, q ∈ pivotCosts b 0 cs → q ≤ cost) :
+    (b+1)*(sortCosts cs).sum + b*premium (sortCosts cs) ≤ cost := by
+  have hb : (b+1)*(0+cs.sum) ≤ cost := by simpa using base
+  have h := all_pivots_lower cs b 0 cost hb pivots
+  rw [sort_sum]
+  have hm := Nat.mul_le_mul_left b (sort_premium_le cs)
+  have hc := Nat.add_le_add_left hm ((b+1)*cs.sum)
+  exact Nat.le_trans hc (by simpa using h)
+
+#print axioms pivot_head_bound
+#print axioms all_pivots_lower
+#print axioms sorted_pivot_lower
+
 end PCT.Semantics
