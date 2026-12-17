@@ -20,6 +20,13 @@ Research program for automatic, evidence-backed discovery and transfer of physic
 - [Group and noise Lean lemmas](lean/RelativeNoise.lean)
 - [Offline reference API](research/API_REFERENCE.md)
 - [Reviewer packet (draft)](research/REVIEW_PACKET.md)
+- **[R29 candidate manuscript — exact weighted semantic grounding](research/MANUSCRIPT-R29.md)**
+- [R29 — semantic projection and robust grounding](research/R29-semantic-grounding.md)
+- [R29B — exact weighted minimax theorem](research/R29B-weighted-grounding.md)
+- [R29C — symmetry and sparse wiring limits](research/R29C-semantic-symmetry.md)
+- [R29D — calibrated coverage wrapper](research/R29D-coverage.md)
+- [Lean semantic cost lemmas](lean/Semantics.lean)
+- [Semantic reference planner](src/semantic-grounding.mjs)
 - [Prior art and novelty ledger](research/PRIOR_ART.md)
 - [Roadmap and publication gates](research/ROADMAP.md)
 - [Lean core](lean/PCT.lean): mixed-belief equivalence and core compiled in an exact-source snapshot ([run 49982141645](https://github.com/Fonterwastaken/observability/actions/runs/49982141645)); canonical exact REST validation succeeds; see the verified run below.
@@ -38,7 +45,11 @@ node tests/weighted_transfer.mjs
 node tests/forest_packing.mjs
 node tests/noisy_support.mjs
 node tests/reference_decoder.mjs
+node tests/semantic_grounding.mjs
+node tests/semantic_reference.mjs
+node tests/semantic_symmetry.mjs
+node tests/calibration_rank.mjs
 ```
-All listed check functions executed without assertion failures in the original research environment. Canonical exact-commit REST validation retrieves and verifies the requested commit's Git blobs and executes all tests and three Lean files. [Green run 49989100171](https://github.com/Fonterwastaken/observability/actions/runs/49989100171/job/154088149788) validated commit 1b4677d. Redundant ordinary checkout jobs were removed after repeated remote-SHA failures, not repaired. See roadmap for the remaining proof/novelty/hardware obligations.
+All listed check functions executed without assertion failures in the original research environment. Canonical exact-commit REST validation retrieves and verifies the requested commit's Git blobs and executes all tests and four Lean files. [Green run 50069735686](https://github.com/Fonterwastaken/observability/actions/runs/50069735686/job/154361795545) validated commit 762e345. The exact weighted theorem has a written proof; Lean formalizes substantial components, not the complete decision-tree adversary. Redundant ordinary checkout jobs were removed after repeated remote-SHA failures, not repaired. See roadmap for the remaining proof/novelty/hardware obligations.
 
 The central object is the set of contracts valid for every model still consistent with evidence. Research target: a genuinely new, tight experiment/information complexity result for safe capability discovery and transfer under restricted sensing and actuation. Baselines are not novelty claims. Every iteration must report proofs, counterexamples, executed checks, limitations and remaining gates.
