@@ -49,6 +49,7 @@ jobs:
       - run: node tests/forest_packing.mjs
       - run: node tests/noisy_support.mjs
       - run: node tests/reference_decoder.mjs
+      - run: node tests/semantic_grounding.mjs
       - name: Install pinned Lean
         run: |
           curl -fsSL https://raw.githubusercontent.com/leanprover/elan/master/elan-init.sh -o /tmp/elan-init.sh
@@ -56,7 +57,7 @@ jobs:
       - run: |
           if grep -nE '\b(sorry|admit|axiom)\b' lean/*.lean; then exit 1; fi
           set -o pipefail
-          for source in lean/PCT.lean lean/Transfer.lean lean/RelativeNoise.lean; do
+          for source in lean/PCT.lean lean/Transfer.lean lean/RelativeNoise.lean lean/Semantics.lean; do
             "$HOME/.elan/bin/lean" "$source" | tee -a /tmp/pct-lean-audit.log
           done
           if grep -q 'sorryAx' /tmp/pct-lean-audit.log; then exit 1; fi
