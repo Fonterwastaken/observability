@@ -1,0 +1,13 @@
+function assert(x,m){if(!x)throw Error(m)}
+
+function product(F){let out=[[]];for(const f of F)out=out.flatMap(a=>f.map(h=>[...a,h]));return out}
+
+function worlds(F,K){const map=new Map();for(const h of product(F))if(h.reduce((s,x)=>s+x.w,0)<=K){const a=h.map(x=>x.l);map.set(a.join(","),a)}return [...map.values()]}
+
+function project(F,K){const a=F.map(f=>Math.min(...f.map(h=>h.w))),A=a.reduce((s,x)=>s+x,0);if(A>K)return null;return F.map((f,i)=>[...new Set(f.filter(h=>A-a[i]+h.w<=K).map(h=>h.l))].sort((a,b)=>a-b))}
+
+function exact(H,b,weights=null){if(!H.length)throw Error("empty");const n=H[0].length,alphabet=Array.from({length:n},(_,i)=>[...new Set(H.map(h=>h[i]))]);const memo=new Map();function dp(R){const I=R.map((r,j)=>r>=0?j:-1).filter(j=>j>=0);if(I.length<=1)return 0;const key=R.join(",");if(memo.has(key))return memo.get(key);let z=Infinity;for(let i=0;i<n;i++){if(I.every(j=>H[j][i]===H[I[0]][i]))continue;let worst=0;for(const y of alphabet[i]){const next=R.map((r,j)=>r<0?-1:r-Number(H[j][i]!==y));if(next.some(r=>r>=0))worst=Math.max(worst,dp(next))}z=Math.min(z,(weights?weights[i]:1)+worst)}memo.set(key,z);return z}return dp(H.map(()=>b))}
+
+function run(){let seed=20261217;const rand=n=>{seed^=seed<<13;seed^=seed>>>17;seed^=seed<<5;return(seed>>>0)%n};let cases=0,empty=0,robust=0,weighted=0,zero=0,nonstar=0,large=0;for(let q=0;q<700;q++){const n=1+rand(4),F=Array.from({length:n},()=>Array.from({length:1+rand(4)},()=>({w:rand(6),l:rand(n>3?2:3)}))),K=rand(14),H=worlds(F,K),P=project(F,K);if(!P){assert(!H.length,"empty");empty++;continue}assert(H.length,"nonempty");const exp=Array.from({length:n},(_,i)=>[...new Set(H.map(h=>h[i]))].sort((a,b)=>a-b));assert(JSON.stringify(P)===JSON.stringify(exp),"projection");const r=P.filter(p=>p.length>1).length;const a=F.map(f=>Math.min(...f.map(h=>h.w))),A=a.reduce((s,x)=>s+x,0),B=K-A;let allHigh=true;for(let i=0;i<n;i++){let d=Infinity;for(const h of F[i])for(const g of F[i])if(h.l!==g.l)d=Math.min(d,h.w+g.w);if(P[i].length>1)assert(2*a[i]>=d-B,"separation");allHigh&&=d>K}if(allHigh){assert(r<=1,"one block");large++}const W=Array.from({length:n},()=>1+rand(7));assert(exact(H,0,W)===P.reduce((s,p,i)=>s+(p.length>1?W[i]:0),0),"weighted");weighted++;zero+=r===0;cases++;if(H.length<=10){for(let b=0;b<=2;b++){const e=exact(H,b),bound=r?(b+1)*r+b:0;assert(e===bound,`robust ${JSON.stringify(H)} b=${b} e=${e} bound=${bound}`);robust++}}}
+const H=[[0,0],[1,1]];assert(exact(H,0)===1&&exact(H,1)===3,"correlation counterexample");nonstar++;return {cases,empty,robust,weighted,zero,allSeparated:large,nonstar}}
+console.log(JSON.stringify(run(), null, 2));
