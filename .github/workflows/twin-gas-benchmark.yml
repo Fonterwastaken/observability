@@ -25,18 +25,18 @@ jobs:
           assert commit["sha"]==sha
           tree=get("/git/trees/"+commit["tree"]["sha"]+"?recursive=1")
           assert not tree["truncated"] and tree["sha"]==commit["tree"]["sha"]
-          entry=next(e for e in tree["tree"] if e["path"]=="benchmarks/twin_gas_exposure.py")
+          entry=next(e for e in tree["tree"] if e["path"]=="benchmarks/twin_gas_task_labels.py")
           r=get("/git/blobs/"+entry["sha"])
           assert r["sha"]==entry["sha"] and r["encoding"]=="base64"
           raw=base64.b64decode(r["content"])
           alg={40:"sha1",64:"sha256"}[r["sha"].__len__()]
           assert hashlib.new(alg,("blob "+str(len(raw))+"\0").encode()+raw).hexdigest()==r["sha"]
-          open("twin_gas_exposure.py","wb").write(raw)
+          open("twin_gas_task_labels.py","wb").write(raw)
           print("Verified benchmark source",sha,r["sha"])
           PY
       - name: Download official research dataset
         run: |
           curl --fail --location --retry 1 --max-time 180 --max-filesize 300000000 'https://archive.ics.uci.edu/static/public/361/twin%2Bgas%2Bsensor%2Barrays.zip' -o /tmp/twin.zip
           sha256sum /tmp/twin.zip
-      - name: Execute exploratory exposure-window benchmark
-        run: python3 twin_gas_exposure.py /tmp/twin.zip --out results.json
+      - name: Execute exploratory board-held-out task-label benchmark
+        run: python3 twin_gas_task_labels.py /tmp/twin.zip
