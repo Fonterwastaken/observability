@@ -74,11 +74,14 @@ def premium : List Nat → Nat
 
 theorem tail_premium_le (c : Nat) (cs : List Nat) :
     premium cs ≤ premium (c::cs) := by
-  simp [premium]
+  simp only [premium]
+  omega
 
 theorem cost_le_tail_plus_premium (c : Nat) (cs : List Nat) :
     c ≤ cs.sum + premium (c::cs) := by
-  have h : c - cs.sum ≤ premium (c::cs) := by simp [premium]
+  have h : c - cs.sum ≤ premium (c::cs) := by
+    simp only [premium]
+    omega
   omega
 
 theorem adjacent_exchange (a b : Nat) (tail : List Nat) (hab : a ≤ b) :
@@ -127,7 +130,7 @@ theorem sort_sum (cs : List Nat) : (sortCosts cs).sum = cs.sum := by
 
 theorem sort_premium_le (cs : List Nat) : premium (sortCosts cs) ≤ premium cs := by
   induction cs with
-  | nil => rfl
+  | nil => exact Nat.le_refl _
   | cons c cs ih =>
     change premium (insertCost c (sortCosts cs)) ≤ premium (c::cs)
     apply Nat.le_trans (insert_premium_le c (sortCosts cs))
