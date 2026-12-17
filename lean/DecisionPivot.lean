@@ -433,6 +433,7 @@ theorem paid_extra {I : Type} [DecidableEq I] (price : I → Nat)
       simp only [sumCost,paid,List.map_cons,List.sum_cons,Nat.mul_add,Nat.add_mul]
       change n*(xs.map price).sum ≤
         (xs.map (fun j => (s.zeros j+s.ones j)*price j)).sum at hr
+      simp only [Nat.add_mul] at hr
       omega
     · have hqTail : q∈xs := by
         rcases List.mem_cons.mp hq with hEq | hmem
