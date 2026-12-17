@@ -51,6 +51,7 @@ jobs:
       - run: node tests/reference_decoder.mjs
       - run: node tests/semantic_grounding.mjs
       - run: node tests/semantic_reference.mjs
+      - run: node tests/semantic_symmetry.mjs
       - name: Install pinned Lean
         run: |
           curl -fsSL https://raw.githubusercontent.com/leanprover/elan/master/elan-init.sh -o /tmp/elan-init.sh
