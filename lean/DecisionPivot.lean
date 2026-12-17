@@ -66,12 +66,14 @@ theorem pivot_false {I : Type} [DecidableEq I] {i q : I} {b : Nat} {s : Counts I
     (h : PivotInvariant i b s) (hno : ¬ (q=i ∧ s.errors<b)) :
     PivotInvariant i b (advance s q false) := by
   refine ⟨h.bounded,h.concentrated,h.elsewhere,?_,?_⟩
-  · simp only [advance, inc]
+  · have hh := h.pivotZeros
+    simp only [advance, inc]
     omega
   · intro hz
     by_cases hq : q=i
     · have hnot : ¬ s.errors < b := fun he => hno ⟨hq,he⟩
       change s.errors=b
+      have hh := h.bounded
       omega
     · have hiq : i ≠ q := Ne.symm hq
       simp [advance, inc, hiq] at hz
@@ -149,14 +151,15 @@ theorem adversarial_pivot_path {I : Type} [DecidableEq I]
     have hcon : f.ones i=f.errors := hI.concentrated
     rw [hcon, Nat.sub_self, Nat.zero_add] at hh
     exact hh
-  have hspent := hI.spentBeforeExtra hzi
-  have hon := hI.concentrated
+  have hspent : f.errors=b := hI.spentBeforeExtra hzi
+  have hon : f.ones i=f.errors := hI.concentrated
+  change f.errors=b ∧ 2*b+1 ≤ f.zeros i+f.ones i ∧ (∀ j, j≠i → 1 ≤ f.zeros j) ∧ (∀ j, s.zeros j ≤ f.zeros j)
   refine ⟨hspent, by omega, ?_, ?_⟩
   · intro j hj
     have hh := hbad j
     have hj0 := hI.elsewhere j hj
     rw [hj0, Nat.sub_zero,hspent] at hh
-    omega
+    exact Nat.succ_le_of_lt (by omega : 0 < f.zeros j)
   · intro j
     exact pivot_run_zeros_mono i j b t s
 
