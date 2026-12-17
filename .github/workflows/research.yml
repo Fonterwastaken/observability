@@ -54,6 +54,7 @@ jobs:
       - run: node tests/semantic_reference.mjs
       - run: node tests/semantic_symmetry.mjs
       - run: node tests/calibration_rank.mjs
+      - run: node tests/fleet_grounding.mjs
       - name: Install pinned Lean
         run: |
           curl -fsSL https://raw.githubusercontent.com/leanprover/elan/master/elan-init.sh -o /tmp/elan-init.sh
@@ -64,7 +65,7 @@ jobs:
           mkdir -p /tmp/pct-olean
           export LEAN_PATH=/tmp/pct-olean
           cd lean
-          for source in PCT.lean Transfer.lean RelativeNoise.lean Semantics.lean DecisionPivot.lean Minimax.lean; do
+          for source in PCT.lean Transfer.lean RelativeNoise.lean Semantics.lean DecisionPivot.lean Minimax.lean Fleet.lean; do
             "$HOME/.elan/bin/lean" -o "/tmp/pct-olean/${source%.lean}.olean" "$source" | tee -a /tmp/pct-lean-audit.log
           done
           if grep -q 'sorryAx' /tmp/pct-lean-audit.log; then exit 1; fi
