@@ -382,4 +382,110 @@ theorem subset_pivot_counts {I : Type} [DecidableEq I] (xs : List I) (b : Nat)
 
 #print axioms subset_pivot_counts
 
+
+def sumCost {I : Type} (price : I → Nat) (xs : List I) : Nat :=
+  (xs.map price).sum
+
+def paid {I : Type} (price : I → Nat) (xs : List I) (s : Counts I) : Nat :=
+  (xs.map (fun j => (s.zeros j+s.ones j)*price j)).sum
+
+theorem sumCost_append {I : Type} (price : I → Nat) (xs ys : List I) :
+    sumCost price (xs++ys)=sumCost price xs+sumCost price ys := by
+  simp [sumCost,List.map_append,List.sum_append]
+
+theorem paid_append {I : Type} (price : I → Nat) (xs ys : List I) (s : Counts I) :
+    paid price (xs++ys) s=paid price xs s+paid price ys s := by
+  simp [paid,List.map_append,List.sum_append]
+
+theorem paid_scaled {I : Type} (price : I → Nat) (xs : List I) (s : Counts I) (n : Nat)
+    (h : ∀ j,j∈xs → n≤s.zeros j+s.ones j) :
+    n*sumCost price xs ≤ paid price xs s := by
+  induction xs with
+  | nil => simp [sumCost,paid]
+  | cons j xs ih =>
+    have hh := Nat.mul_le_mul_right (price j) (h j List.mem_cons_self)
+    have ht := ih (fun k hk => h k (List.mem_cons_of_mem _ hk))
+    simp only [sumCost,paid,List.map_cons,List.sum_cons,Nat.mul_add]
+    change n*(xs.map price).sum ≤
+      (xs.map (fun j => (s.zeros j+s.ones j)*price j)).sum at ht
+    omega
+
+theorem paid_extra {I : Type} [DecidableEq I] (price : I → Nat)
+    (xs : List I) (s : Counts I) (q : I) (n extra : Nat)
+    (hq : q∈xs) (hbig : n+extra≤s.zeros q+s.ones q)
+    (h : ∀ j,j∈xs → n≤s.zeros j+s.ones j) :
+    n*sumCost price xs+extra*price q ≤ paid price xs s := by
+  induction xs with
+  | nil => simp at hq
+  | cons j xs ih =>
+    have ht := fun k hk => h k (List.mem_cons_of_mem _ hk)
+    by_cases he : j=q
+    · subst j
+      have hh := Nat.mul_le_mul_right (price q) hbig
+      have hr := paid_scaled price xs s n ht
+      simp only [Nat.add_mul] at hh
+      simp only [sumCost,paid,List.map_cons,List.sum_cons,Nat.mul_add]
+      change n*(xs.map price).sum ≤
+        (xs.map (fun j => (s.zeros j+s.ones j)*price j)).sum at hr
+      omega
+    · have hqTail : q∈xs := by
+        rcases List.mem_cons.mp hq with hEq | hmem
+        · exact False.elim (he hEq.symm)
+        · exact hmem
+      have hr := ih hqTail ht
+      have hh := Nat.mul_le_mul_right (price j) (h j List.mem_cons_self)
+      simp only [sumCost,paid,List.map_cons,List.sum_cons,Nat.mul_add]
+      change n*(xs.map price).sum+extra*price q ≤
+        (xs.map (fun j => (s.zeros j+s.ones j)*price j)).sum at hr
+      omega
+
+-- For any cost-ordered prefix ending at i, use its last-completed
+-- coordinate as pivot. The pivot price is at least price i.
+theorem weighted_split_lower {I : Type} [DecidableEq I] (price : I → Nat)
+    (earlier later : List I) (i : I) (b limit : Nat)
+    (t : Tree I) (s : Counts I)
+    (hc : Correct b t s)
+    (hbound : CenterBound b (paid price (earlier++i::later)) limit t s)
+    (he : s.errors=0) (ho : ∀ j,s.ones j=0) (hz : ∀ j,s.zeros j=0)
+    (hmin : ∀ j,j∈earlier → price i≤price j) :
+    (b+1)*sumCost price earlier+(2*b+1)*price i+sumCost price later≤limit := by
+  let top := earlier++[i]
+  have hne : ∃ j,j∈top := ⟨i, by simp [top]⟩
+  obtain ⟨q,hq,f,hf,hbig,hprev,hothers⟩ :=
+    subset_pivot_counts top b t s (paid price (earlier++i::later)) limit
+      hc hbound he ho hz hne
+  have ht : ∀ j,j∈top → b+1≤f.zeros j+f.ones j := by
+    intro j hj
+    by_cases h : j=q
+    · subst j
+      omega
+    · have hh := hprev j hj h
+      omega
+  have htop := paid_extra price top f q (b+1) b hq (by omega) ht
+  have hlast : ∀ j,j∈later → 1≤f.zeros j+f.ones j := by
+    intro j hj
+    by_cases h : j=q
+    · subst j
+      omega
+    · have hh := hothers j h
+      omega
+  have htail := paid_scaled price later f 1 hlast
+  have hqPrice : price i≤price q := by
+    have hh : q∈earlier++[i] := hq
+    rcases List.mem_append.mp hh with h | h
+    · exact hmin q h
+    · simp at h
+      subst q
+      exact Nat.le_refl _
+  have hm := Nat.mul_le_mul_left b hqPrice
+  have happ : earlier++i::later=top++later := by simp [top,List.append_assoc]
+  rw [happ,paid_append] at hf
+  have hs : sumCost price top=sumCost price earlier+price i := by
+    simp [top,sumCost,List.map_append,List.sum_append]
+  rw [hs] at htop
+  simp only [Nat.mul_add,Nat.add_mul,Nat.one_mul] at htop htail ⊢
+  omega
+
+#print axioms weighted_split_lower
+
 end PCT.Decision
