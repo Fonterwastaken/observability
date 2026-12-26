@@ -72,9 +72,13 @@ All listed check functions executed without assertion failures in the original r
 The central object is the set of contracts valid for every model still consistent with evidence. Research target: a genuinely new, tight experiment/information complexity result for safe capability discovery and transfer under restricted sensing and actuation. Baselines are not novelty claims. Every iteration must report proofs, counterexamples, executed checks, limitations and remaining gates.
 
 ## Build the paper
-With a standard LaTeX installation: `cd paper && pdflatex R29B.tex && pdflatex R29B.tex`. Review draft v0.3 is not submitted; author metadata and license require confirmation.
+With a standard LaTeX installation: `cd paper && pdflatex R29B.tex && pdflatex R29B.tex`. Review draft v0.3 is not submitted; publication and author metadata require confirmation.
 
 ## Empirical status
 The official UCI Twin Gas Sensor Arrays benchmark was executed twice. Neither representation uniquely recovered a full channel map in any of 40 correlated folds; coverage of the true map was 30/40. The exploratory exposure descriptor recovered 13 correct partial channel singletons out of 320 tasks. These results do not validate the assumed comparison model. See R41B for complete records and limitations.
 
 Further exploratory tests on the same five boards gave 238/240 correct nearest-assignment pin/model predictions; regret-based prediction sets issued two incorrect labels and did not improve nearest-assignment accuracy. True-map coverage was 29/30 overlapping splits, not independent device validation. Physical release remains blocked.
+
+## Licensing
+
+Original project software and verification code: [Apache-2.0](LICENSE). Original project-authored research text, diagrams, and documentation for which the project controls rights: [CC BY 4.0](CONTENT-LICENSE.md). Third-party works and imported material retain their own licenses and attribution; see [NOTICE](NOTICE). Licensing is not independent validation or a publication-status change.
